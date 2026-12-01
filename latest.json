@@ -1,11 +1,11 @@
 {
-  "version": "0.2.1",
-  "notes": "Mèo luôn nổi trên cùng, kéo đi đâu cũng được, gõ ở ứng dụng nào mèo cũng gõ theo.\nBắt phím kiểu mới (Raw Input): không làm rối Unikey, EVKey khi gõ tiếng Việt, ít bị diệt virus nghi ngờ.\nSửa lỗi không gỡ được app: bộ cài và trình gỡ tự tắt mèo trước khi làm việc.",
-  "pub_date": "2026-12-01T08:17:52Z",
+  "version": "0.2.2",
+  "notes": "Lúc rảnh mèo tự chơi: gào lên, vồ cả đàn bướm, chơi chán mới ngủ. Chỉnh được giờ ngủ, bật tắt tiếng kêu.\nMèo phản ứng theo phím: Enter đập mạnh, Ctrl+S khoe đã lưu, xóa nhiều thì che mặt, gõ nhanh đổ mồ hôi, Caps Lock thì hét.\nNhắc nghỉ ngơi mỗi 20 phút: nghỉ mắt, uống nước, vươn vai. Thống kê số phím và tốc độ gõ trong ngày.\nPhụ kiện theo mùa: mũ Noel, kính, khăn quàng, nơ. Tự ẩn khi xem phim hoặc chơi game toàn màn hình.\nCập nhật được cả khi mạng công ty chặn GitHub.",
+  "pub_date": "2026-12-01T08:54:11Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNGhwR0lGc0c3KzhlSGFVWUFNNHBpbHJTNDQ3aVZuRVFvNmxUbzlKaThJclZEMVlaaEhzaVc3cWRJVW5XOXBIL0MvTXNTWWN6WW9CZ3czWUFJT2hpNlBFYzllMStNalFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTEzMDcyCWZpbGU6TWVvR29QaGltLVNldHVwLTAuMi4xLmV4ZQo3ZUJQQWZXcDQ4aUFPZ0J2NnhtSVJ0QkI0RTFDR2JxTVZmdkFRWGhhVWxwTjViTmluZEtvODNzTENsK1BFUHNUY0l6QkJTdHdLRisrRGJqalkwQnREUT09Cg==",
-      "url": "https://raw.githubusercontent.com/L7Sea/meo-go-phim-releases/main/MeoGoPhim-Setup-0.2.1.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNGhwR0lGc0c3KzdSR0tWRFo5ejhhbUd1UERwNHVLQitsejlCdnFoSnYxMFVTNzB2ODlvRHVDaUtlc0JGcC9EMVNjN2pKYWMyTk84VnJMSytnRDVvTlZndFF5eE1SOWc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTE1MjUxCWZpbGU6TWVvR29QaGltLVNldHVwLTAuMi4yLmV4ZQpFZGYyTkVoZDMydnFHMUJGSHV5TG4zQXl5bzVlTml0VVdpZDdVaGYvUEtUYmt0UWJRVXh5elllRmlxY0h0QUtmNTBkV0ZzY0ptcFJKUlVoSURCeWxCZz09Cg==",
+      "url": "https://raw.githubusercontent.com/L7Sea/meo-go-phim-releases/main/MeoGoPhim-Setup-0.2.2.exe"
     }
   }
 }

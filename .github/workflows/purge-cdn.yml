@@ -1,0 +1,16 @@
+name: Làm mới bản sao jsDelivr
+
+# Mỗi lần đưa bản mới lên, báo jsDelivr bỏ bản cũ trong bộ nhớ đệm,
+# để máy nào bị chặn GitHub cũng thấy bản mới ngay qua cdn.jsdelivr.net.
+on:
+  push:
+    branches: [main]
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for f in latest-cdn.json latest.json MeoGoPhim-Setup.exe; do
+            curl -s --retry 3 "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/$f" | head -c 300; echo
+          done
