@@ -1,0 +1,11 @@
+{
+  "version": "0.2.1",
+  "notes": "Mèo luôn nổi trên cùng, kéo đi đâu cũng được, gõ ở ứng dụng nào mèo cũng gõ theo.\nBắt phím kiểu mới (Raw Input): không làm rối Unikey, EVKey khi gõ tiếng Việt, ít bị diệt virus nghi ngờ.\nSửa lỗi không gỡ được app: bộ cài và trình gỡ tự tắt mèo trước khi làm việc.",
+  "pub_date": "2026-12-01T08:17:52Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNGhwR0lGc0c3KzhlSGFVWUFNNHBpbHJTNDQ3aVZuRVFvNmxUbzlKaThJclZEMVlaaEhzaVc3cWRJVW5XOXBIL0MvTXNTWWN6WW9CZ3czWUFJT2hpNlBFYzllMStNalFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTEzMDcyCWZpbGU6TWVvR29QaGltLVNldHVwLTAuMi4xLmV4ZQo3ZUJQQWZXcDQ4aUFPZ0J2NnhtSVJ0QkI0RTFDR2JxTVZmdkFRWGhhVWxwTjViTmluZEtvODNzTENsK1BFUHNUY0l6QkJTdHdLRisrRGJqalkwQnREUT09Cg==",
+      "url": "https://raw.githubusercontent.com/L7Sea/meo-go-phim-releases/main/MeoGoPhim-Setup-0.2.1.exe"
+    }
+  }
+}
