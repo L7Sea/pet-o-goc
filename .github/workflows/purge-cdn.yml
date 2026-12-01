@@ -11,6 +11,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for f in latest-cdn.json latest.json MeoGoPhim-Setup.exe; do
+          for f in latest-cdn.json latest.json; do
             curl -s --retry 3 "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/$f" | head -c 300; echo
           done
