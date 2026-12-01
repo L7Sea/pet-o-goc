@@ -5,7 +5,7 @@
   "platforms": {
     "windows-x86_64": {
       "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNGhwR0lGc0c3KzdSR0tWRFo5ejhhbUd1UERwNHVLQitsejlCdnFoSnYxMFVTNzB2ODlvRHVDaUtlc0JGcC9EMVNjN2pKYWMyTk84VnJMSytnRDVvTlZndFF5eE1SOWc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTE1MjUxCWZpbGU6TWVvR29QaGltLVNldHVwLTAuMi4yLmV4ZQpFZGYyTkVoZDMydnFHMUJGSHV5TG4zQXl5bzVlTml0VVdpZDdVaGYvUEtUYmt0UWJRVXh5elllRmlxY0h0QUtmNTBkV0ZzY0ptcFJKUlVoSURCeWxCZz09Cg==",
-      "url": "https://cdn.jsdelivr.net/gh/L7Sea/meo-go-phim-releases@main/MeoGoPhim-Setup-0.2.2.exe"
+      "url": "https://meo-go-phim-releases.pages.dev/MeoGoPhim-Setup-0.2.2.exe"
     }
   }
 }
