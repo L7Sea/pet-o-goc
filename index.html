@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pet ở góc — bé mèo gõ phím cùng bạn</title>
-<meta name="description" content="Bé mèo ngồi góc màn hình Windows, gõ phím và cầm chuột theo bạn. Miễn phí, chạy offline, không thu thập gì.">
+<title>Pet ở góc — bé mèo, bé cún gõ phím cùng bạn</title>
+<meta name="description" content="Bé mèo hoặc bé cún ngồi góc màn hình Windows, gõ phím và cầm chuột theo bạn. Miễn phí, chạy offline, không thu thập gì.">
 <meta property="og:title" content="Pet ở góc">
-<meta property="og:description" content="Bé mèo ngồi góc màn hình, gõ phím cùng bạn.">
+<meta property="og:description" content="Bé mèo hoặc bé cún ngồi góc màn hình, gõ phím cùng bạn.">
 <meta property="og:image" content="anh/tamthe-santa.webp">
 <link rel="icon" href="anh/icon.png">
 <link rel="apple-touch-icon" href="anh/icon-180.png">
@@ -109,8 +109,7 @@ section{padding-block:72px}
 .tieu-muc p{font-size:var(--c3);color:var(--chu-phu)}
 
 /* bầy mèo */
-.bay{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-@media (max-width:1000px){.bay{grid-template-columns:repeat(3,1fr)}}
+.bay{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media (max-width:560px){.bay{grid-template-columns:repeat(2,1fr)}}
 .the-meo{background:var(--the);border:var(--net) solid var(--vien);border-radius:var(--r2);padding:16px 12px 12px;display:flex;flex-direction:column;gap:8px;align-items:center;
   box-shadow:0 4px 0 var(--vien);transition:transform .18s ease-out,box-shadow .18s ease-out}
@@ -126,6 +125,13 @@ section{padding-block:72px}
 .o-viec{background:var(--the);border:var(--net) solid var(--vien);border-radius:var(--r2);padding:20px;display:flex;flex-direction:column;gap:8px}
 .o-viec h3{font-size:var(--c3);font-weight:700}
 .o-viec p{color:var(--chu-phu);font-size:var(--c2)}
+.bi-mat{margin-top:16px;background:var(--nang);color:var(--nang-chu);border:var(--net) dashed var(--vien);border-radius:var(--r2);padding:24px;display:flex;flex-direction:column;gap:12px}
+.bi-mat-dau{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.bi-mat h3{font-size:var(--c4)}
+.bi-mat p{max-width:65ch}
+.goi-bi-mat{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.goi-bi-mat li{background:var(--the);color:var(--chu);border:var(--net) solid var(--vien);border-radius:var(--tron);padding:8px 16px;font-weight:600;box-shadow:0 3px 0 var(--vien)}
+.bi-mat-cuoi{font-size:var(--c1)}
 kbd{display:inline-block;min-width:28px;padding:0 8px;border:2px solid var(--vien);border-bottom-width:4px;border-radius:8px;background:var(--nen);color:var(--chu);font:600 var(--c1)/1.6 var(--than);text-align:center;white-space:nowrap}
 
 /* cài đặt */
@@ -182,29 +188,29 @@ kbd{display:inline-block;min-width:28px;padding:0 8px;border:2px solid var(--vie
   <div class="khung">
     <div class="loi-dau">
       <span class="nhan">Miễn phí · Windows 10 và 11</span>
-      <h1 id="tieu-de">Một bé mèo ngồi góc màn hình, <em>gõ phím</em> cùng bạn</h1>
-      <p class="phu">Bạn gõ, mèo gõ. Bạn rê chuột, mèo cầm chuột theo. Rảnh thì mèo tự chơi, vồ bướm rồi lăn ra ngủ.</p>
+      <h1 id="tieu-de">Một bé mèo hay cún ngồi góc màn hình, <em>gõ phím</em> cùng bạn</h1>
+      <p class="phu">Bạn gõ, bé gõ. Bạn rê chuột, bé cầm chuột theo. Rảnh thì bé tự chơi rồi lăn ra ngủ.</p>
       <div class="hang-nut">
         <a class="nut nut-chinh nut-lon" href="PetOGoc-Setup.exe" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Tải cho Windows</a>
         <a class="nut nut-phu" href="PetOGoc-Portable.exe" download>Bản không cần cài</a>
       </div>
-      <p class="thong-tin" id="phien-ban">Bản <b>0.2.2</b> · khoảng 1,6 MB · chạy offline, không thu thập gì</p>
+      <p class="thong-tin" id="phien-ban">Bản <b>0.3.0</b> · khoảng 1,6 MB · chạy offline, không thu thập gì</p>
     </div>
 
     <div class="san">
       <div class="man-hinh">
-        <span class="goi-y" id="goi-y">Gõ thử bàn phím đi, mèo gõ theo</span>
-        <iframe id="demo" src="demo/" title="Bản chạy thử: chú mèo gõ phím theo bạn" loading="eager"></iframe>
+        <span class="goi-y" id="goi-y">Gõ thử bàn phím đi, bé gõ theo</span>
+        <iframe id="demo" src="demo/" title="Bản chạy thử: bé mèo hoặc bé cún gõ phím theo bạn" loading="eager"></iframe>
       </div>
-      <div class="dieu-khien" aria-label="Điều khiển mèo">
-        <button class="nut nut-phu" type="button" data-bam="bAuto">Cho mèo tự gõ</button>
-        <button class="nut nut-phu" type="button" data-bam="bMeow">Gào lên</button>
-        <button class="nut nut-phu" type="button" data-bam="bFly">Thả bướm</button>
+      <div class="dieu-khien" aria-label="Điều khiển bé">
+        <button class="nut nut-phu" type="button" data-bam="bPick">Đổi bé</button>
+        <button class="nut nut-phu" type="button" data-bam="bAuto">Cho bé tự gõ</button>
+        <button class="nut nut-phu" type="button" id="lam-tro">Làm một trò</button>
         <button class="nut nut-phu" type="button" data-bam="bSleep">Cho ngủ</button>
       </div>
-      <div class="long" role="group" aria-label="Đổi bộ lông">
-        <span>Bộ lông:</span>
+      <div class="long" role="group" aria-label="Đổi bộ lông mèo">
+        <span>Lông mèo:</span>
         <button class="o-long" type="button" data-long="0" data-phim="0" aria-pressed="true" aria-label="Tam thể"><img src="anh/tamthe-none.webp" alt=""></button>
         <button class="o-long" type="button" data-long="1" data-phim="4" aria-pressed="false" aria-label="Mướp cam"><img src="anh/muopcam-none.webp" alt=""></button>
         <button class="o-long" type="button" data-long="2" data-phim="2" aria-pressed="false" aria-label="Mèo mun"><img src="anh/meomun-none.webp" alt=""></button>
@@ -220,19 +226,21 @@ kbd{display:inline-block;min-width:28px;padding:0 8px;border:2px solid var(--vie
 <section aria-labelledby="bay-meo">
   <div class="khung">
     <div class="tieu-muc hien-dan">
-      <h2 id="bay-meo">Chọn một bé hợp gu</h2>
-      <p>Tám bộ lông, sáu kiểu bàn phím, phối thế nào tùy bạn. Chuột phải vào mèo là đổi được ngay.</p>
+      <h2 id="bay-meo">Mèo hay cún, chọn một bé hợp gu</h2>
+      <p>Cún Samoyed trắng muốt, hoặc mèo với tám bộ lông và sáu kiểu bàn phím. Chuột phải vào bé là đổi được ngay.</p>
     </div>
     <div class="bay hien-dan">
+      <figure class="the-meo"><img src="anh/cun-none.webp" alt="Cún Samoyed trắng" loading="lazy" width="320" height="320"><b>Cún Samoyed</b></figure>
       <figure class="the-meo"><img src="anh/tamthe-none.webp" alt="Mèo tam thể trắng cam đen" loading="lazy" width="320" height="320"><b>Tam thể</b></figure>
       <figure class="the-meo"><img src="anh/muopcam-none.webp" alt="Mèo mướp cam" loading="lazy" width="320" height="320"><b>Mướp cam</b></figure>
       <figure class="the-meo"><img src="anh/meomun-none.webp" alt="Mèo mun đen mắt vàng" loading="lazy" width="320" height="320"><b>Mèo mun</b></figure>
       <figure class="the-meo"><img src="anh/xiem-none.webp" alt="Mèo Xiêm mắt xanh" loading="lazy" width="320" height="320"><b>Xiêm</b></figure>
       <figure class="the-meo"><img src="anh/meoxam-none.webp" alt="Mèo xám" loading="lazy" width="320" height="320"><b>Mèo xám</b></figure>
       <figure class="the-meo"><img src="anh/bosua-none.webp" alt="Mèo bò sữa trắng đen" loading="lazy" width="320" height="320"><b>Bò sữa</b></figure>
+      <figure class="the-meo"><img src="anh/kembo-none.webp" alt="Mèo kem bơ" loading="lazy" width="320" height="320"><b>Kem bơ</b></figure>
     </div>
     <div class="phu-kien hien-dan">
-      <figure class="the-meo"><img src="anh/tamthe-santa.webp" alt="Mèo tam thể đội mũ Noel" loading="lazy" width="320" height="320"><b>Mũ Noel, tự đội tháng 12</b></figure>
+      <figure class="the-meo"><img src="anh/cun-santa.webp" alt="Cún Samoyed đội mũ Noel" loading="lazy" width="320" height="320"><b>Mũ Noel, tự đội tháng 12</b></figure>
       <figure class="the-meo"><img src="anh/xiem-scarf.webp" alt="Mèo Xiêm quàng khăn đỏ" loading="lazy" width="320" height="320"><b>Khăn quàng, tháng 1 và 2</b></figure>
       <figure class="the-meo"><img src="anh/meoxam-glasses.webp" alt="Mèo xám đeo kính tròn" loading="lazy" width="320" height="320"><b>Kính tròn</b></figure>
       <figure class="the-meo"><img src="anh/kembo-bow.webp" alt="Mèo kem bơ cài nơ hồng" loading="lazy" width="320" height="320"><b>Nơ hồng</b></figure>
@@ -243,16 +251,30 @@ kbd{display:inline-block;min-width:28px;padding:0 8px;border:2px solid var(--vie
 <section aria-labelledby="biet-gi">
   <div class="khung">
     <div class="tieu-muc hien-dan">
-      <h2 id="biet-gi">Mèo biết làm gì</h2>
-      <p>Không chỉ ngồi đó. Mèo đọc nhịp gõ của bạn và phản ứng theo.</p>
+      <h2 id="biet-gi">Bé biết làm gì</h2>
+      <p>Không chỉ ngồi đó. Bé đọc nhịp gõ của bạn và phản ứng theo.</p>
     </div>
     <div class="viec hien-dan">
       <div class="o-viec"><h3>Phản ứng theo phím</h3><p><kbd>Enter</kbd> đập mạnh, <kbd>Ctrl</kbd>+<kbd>S</kbd> khoe đã lưu, xóa nhiều thì che mặt, <kbd>Caps Lock</kbd> thì hét.</p></div>
-      <div class="o-viec"><h3>Tự chơi lúc rảnh</h3><p>Ngồi yên lâu, mèo gào lên, vồ cả đàn bướm, chơi chán thì ngủ. Chỉnh được giờ ngủ và tiếng kêu.</p></div>
-      <div class="o-viec"><h3>Nhắc bạn nghỉ</h3><p>Mỗi 20 phút nhắc nghỉ mắt, uống nước, vươn vai. Có thống kê số phím và tốc độ gõ trong ngày.</p></div>
+      <div class="o-viec"><h3>Tự chơi lúc rảnh</h3><p>Ngồi yên lâu thì mèo vồ bướm, cún chơi bóng, chơi chán thì ngủ. Chỉnh được giờ ngủ.</p></div>
+      <div class="o-viec"><h3>Nhắc bạn nghỉ</h3><p>Mỗi 20 phút nhắc nghỉ mắt, uống nước, vươn vai.</p></div>
       <div class="o-viec"><h3>Biết ý tứ</h3><p>Tự ẩn khi bạn xem phim hoặc chơi game toàn màn hình, hiện lại khi bạn quay về làm việc.</p></div>
-      <div class="o-viec"><h3>Riêng tư một phím</h3><p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> để mèo thôi nhìn phím. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> để chuột bấm xuyên qua mèo.</p></div>
-      <div class="o-viec"><h3>Lên sóng được</h3><p>Bật nền xanh để đưa mèo vào OBS khi livestream. Kéo mèo đi đâu cũng được, đổi cỡ, đổi độ mờ.</p></div>
+      <div class="o-viec"><h3>Riêng tư một phím</h3><p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> để bé thôi nhìn phím. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> để chuột bấm xuyên qua bé.</p></div>
+      <div class="o-viec"><h3>Lên sóng được</h3><p>Bật nền xanh để đưa bé vào OBS khi livestream. Kéo bé đi đâu cũng được, đổi cỡ, đổi độ mờ.</p></div>
+    </div>
+    <div class="bi-mat hien-dan">
+      <div class="bi-mat-dau">
+        <h3>Hơn 80 trò bí mật</h3>
+        <span class="nhan">Mới</span>
+      </div>
+      <p>Không ghi trong menu. Gõ đúng chữ hoặc bấm đúng phím thì bé diễn một trò riêng, mèo một kiểu, cún một kiểu. Thử vài cái này trước:</p>
+      <ul class="goi-bi-mat">
+        <li>Gõ <kbd>viet nam</kbd> rồi bấm cách</li>
+        <li>Bấm <kbd>Enter</kbd> thật nhiều lần</li>
+        <li><kbd>Ctrl</kbd>+<kbd>C</kbd> rồi <kbd>Ctrl</kbd>+<kbd>V</kbd></li>
+        <li><kbd>Esc</kbd> năm lần liền</li>
+      </ul>
+      <p class="bi-mat-cuoi">Phần còn lại tự tìm nhé. Gõ có dấu hay không dấu đều được, bé không lưu và không nhắc lại chữ bạn gõ.</p>
     </div>
   </div>
 </section>
@@ -265,7 +287,7 @@ kbd{display:inline-block;min-width:28px;padding:0 8px;border:2px solid var(--vie
     <ol class="buoc hien-dan">
       <li><b>Tải bộ cài</b><p>Bấm nút "Tải cho Windows" ở trên. File chỉ khoảng 1,6 MB.</p></li>
       <li><b>Bấm đúp để cài</b><p>Windows báo "Windows protected your PC" thì bấm <strong>More info</strong> rồi <strong>Run anyway</strong>. App chưa mua chữ ký số nên Windows chưa quen mặt.</p></li>
-      <li><b>Mèo hiện ở góc</b><p>Kéo mèo tới chỗ bạn thích. Chuột phải vào mèo để đổi màu, đổi cỡ, bật khởi động cùng Windows.</p></li>
+      <li><b>Chọn bé</b><p>Lần đầu mở, chọn mèo hay cún. Kéo bé tới chỗ bạn thích, chuột phải vào bé để đổi bé, đổi màu, đổi cỡ.</p></li>
     </ol>
   </div>
 </section>
@@ -274,8 +296,8 @@ kbd{display:inline-block;min-width:28px;padding:0 8px;border:2px solid var(--vie
   <div class="khung hien-dan">
     <img src="anh/tamthe-santa.webp" alt="" loading="lazy" width="320" height="320">
     <div class="loi">
-      <h2 id="ket">Mèo chờ bạn ở góc màn hình</h2>
-      <p>Phím bấm và vị trí chuột chỉ dùng để cử động mèo, không lưu lại, không gửi đi đâu. Có bản mới thì mèo hỏi trước, bạn đồng ý mới cập nhật.</p>
+      <h2 id="ket">Bé chờ bạn ở góc màn hình</h2>
+      <p>Phím bấm và vị trí chuột chỉ dùng để cử động bé, không lưu lại, không gửi đi đâu. Có bản mới thì bé hỏi trước, bạn đồng ý mới cập nhật.</p>
       <a class="nut nut-chinh nut-lon" href="PetOGoc-Setup.exe" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Tải cho Windows</a>
     </div>
@@ -305,7 +327,11 @@ kbd{display:inline-block;min-width:28px;padding:0 8px;border:2px solid var(--vie
       w = khung.contentWindow; d = dd;
       const s = d.createElement('style'); s.id = 'gan-trang';
       s.textContent = 'html.web,.web body{background:transparent!important}#hint{display:none!important}' +
-        '#demoBar{visibility:hidden!important;position:fixed!important;height:1px!important;padding:0!important;overflow:hidden!important}';
+        '#demoBar{visibility:hidden!important;position:fixed!important;height:1px!important;padding:0!important;overflow:hidden!important}' +
+        // Hộp chọn bé vẽ to cho cửa sổ app nhỏ; khung trên trang lớn hơn nhiều nên thu lại, và chừa chỗ cho dòng gợi ý
+        '#chonBe .hoi{top:52px!important;font-size:24px!important;padding:6px 18px 8px!important}' +
+        '#chonBe .hai{left:80px!important;right:80px!important;bottom:14px!important}' +
+        '#chonBe button{min-height:56px!important;font-size:22px!important}';
       d.head.appendChild(s);
       w.dispatchEvent(new w.Event('resize'));
     } catch (e) { w = d = null; }
@@ -337,10 +363,19 @@ kbd{display:inline-block;min-width:28px;padding:0 8px;border:2px solid var(--vie
     if (n) n.click();
   }));
 
-  // Đổi bộ lông
+  // Làm một trò: bấm hộ một việc ngẫu nhiên trong danh sách việc của bé đang hiện
+  document.getElementById('lam-tro').addEventListener('click', () => {
+    const ds = d ? [...d.querySelectorAll('#viec button')] : [];
+    if (ds.length) ds[Math.floor(Math.random() * ds.length)].click();
+  });
+
+  // Đổi bộ lông mèo: đang là cún (hoặc đang chọn bé) thì chuyển sang mèo trước
   const oLong = [...document.querySelectorAll('.o-long')];
   oLong.forEach(b => b.addEventListener('click', () => {
     if (!w || !w.MEO_CAT_PRESETS) return;
+    const chon = d.getElementById('chonBe');
+    if (chon && !chon.hidden && w.closePicker) w.closePicker();
+    if (d.getElementById('stage').dataset.pet !== 'cat' && w.bindPet) w.bindPet('cat');
     const c = Object.assign({}, w.MEO_CAT_PRESETS[+b.dataset.long], w.MEO_KB_PRESETS[+b.dataset.phim]);
     delete c.name;
     w.meoApplyColors(c);
