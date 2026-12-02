@@ -1,11 +1,11 @@
 {
-  "version": "0.3.3",
-  "notes": "Tai bé cún mọc liền từ đầu, không còn đường viền cắt ngang chân tai.\nTrang tải có thêm file zip (bộ cài + bản chạy ngay) để gửi thẳng qua chat.",
-  "pub_date": "2026-12-02T02:34:27Z",
+  "version": "0.3.4",
+  "notes": "Cài đè không còn báo \"Unable to uninstall\": bộ cài tự tắt bé trước và tự dọn bản cũ đã bị xóa tay.",
+  "pub_date": "2026-12-02T02:44:39Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNGhwR0lGc0c3KzUvb2dZZmJFSjVXQjFuRnZHS0Y4YTVoNUVBaG9aZW8wN1FQNzFkSjhmSXRNZ2FvVXhpQld3ekp5SVpCZ1FJMUhCTUU4NWRPOTVYclRVTlZjTlJLS3d3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTc4ODY2CWZpbGU6TWVvIEdvIFBoaW1fMC4zLjNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMy4zCjFSNjNmOVVQOFJPRFlZd0ZTQWJoV2VEam9QTWNxT0lTU01EYm01S2ZZaDdGeStTeGlubjBtMVVqYllWeW9ORnZVdWVXL24ydkhsdy9KTFpnUXl6b0R3PT0K",
-      "url": "https://pet-o-goc.pages.dev/PetOGoc-Setup-0.3.3.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNGhwR0lGc0c3Kzl5YmpHNlQ5cXJWeDhFT2pqdzJkNGdoSU1ZRlB6ZmJhWnFOUTVBVlBMV1hXWW1WODlPcmpHTndLZksreXhpaG1YV21vWmp1U2lGMEJqb0QxbjYvQWdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTc5NDc5CWZpbGU6TWVvIEdvIFBoaW1fMC4zLjRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMy40ClNnK2ZQWUpDOTZCR2o1Q05SK21jb1BSNGV6NUZ0OXJNNm5QWmRValZDaVphZG1WYitaYkwyU3I1S3hXT0E2U2JqekV2RlNiZnBRTlhZTXRmbmtCcERBPT0K",
+      "url": "https://pet-o-goc.pages.dev/PetOGoc-Setup-0.3.4.exe"
     }
   }
 }
