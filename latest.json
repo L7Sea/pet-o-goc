@@ -1,11 +1,11 @@
 {
-  "version": "0.3.0",
-  "notes": "Có thêm bé cún Samoyed. Chuột phải vào bé, chọn \"Đổi bé\" để đổi qua lại giữa mèo và cún.\nBé biết thêm vài trò: mèo chớp mắt yêu, dụi đầu; cún nghiêng đầu, rũ lông, tru.\nHơn 80 trò bí mật: thử gõ \"viet nam\" rồi bấm cách, hoặc bấm Enter thật nhiều lần.\nMenu chuột phải gọn lại. Bé không còn kêu thành tiếng.",
-  "pub_date": "2026-12-01T20:59:34Z",
+  "version": "0.3.1",
+  "notes": "Bé tự ngồi đúng góc ngay trên thanh taskbar, không còn bị khuất. Bé lạc ra ngoài màn hình (rút màn hình phụ, đổi độ phân giải) thì tự quay về góc.\nMở app lần hai không còn ra hai bé. Thêm \"Ẩn bé tạm thời\", \"Đưa bé về góc\", \"Hướng dẫn nhanh\" trong menu.\nMenu có dấu tích ở cỡ và độ mờ đang dùng. Bé báo khi bật riêng tư, khi khóa, khi đang tải bản mới; bong bóng chữ không còn bị cắt ở mép.\nChế độ riêng tư được nhớ cho lần mở sau. Cửa sổ màu sắc hiện đúng phần dùng được cho mèo hoặc cún.",
+  "pub_date": "2026-12-02T00:33:28Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNGhwR0lGc0c3KzRQUTNvTG91OGNIZ0tVMnFTMFhDVVRMS01ha2M0VDZib1ZuSGZ4cC9RbzlHck9uRUhZUmtDZFZmMWNobm5Leml1c29yTUcwU24ydXRzVTlRN0hleVFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTU4NzczCWZpbGU6TWVvIEdvIFBoaW1fMC4zLjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMy4wClQrdnUyRldzci94ZVhoZ3VnSHNpUWhiRG5yazlnWThsdHBQSXZ5LzRaeE1QN3k4U2hBR3ZRbEMzLzNPb1VvVkQrRVNYaWlFeEx2Y2pEZ1Nrb0Z2b0JBPT0K",
-      "url": "https://raw.githubusercontent.com/L7Sea/pet-o-goc/main/PetOGoc-Setup-0.3.0.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNGhwR0lGc0c3K3pJcFAzcEhIa0xzN2I1QnI0NWpya1E3Uk9pbEJUbjZJeDRnREE2cVJMdnBIQ2EyRmN5bXFBNzRxOS9vZkkvU282cXpwUEN5VjMwYngxaUk1SFpYbmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTcxNjA3CWZpbGU6TWVvIEdvIFBoaW1fMC4zLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMy4xCnltRTVGTzNaL0NSTGhIc3JpWDZLOTRCMG1aMkRKY3ltMW5YQnhPWFlVU0dsU1VUWjlZN01Dd1NvMTZ1dmlhZGVwcWRXR1ZVajEzWnpNQWNqeGhsY0RRPT0K",
+      "url": "https://raw.githubusercontent.com/L7Sea/pet-o-goc/main/PetOGoc-Setup-0.3.1.exe"
     }
   }
 }

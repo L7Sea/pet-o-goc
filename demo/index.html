@@ -461,6 +461,7 @@ function bubble(text,long){
   const b=document.createElement('div');b.className='bubble'+(long?' long':'');b.textContent=text;
   const h=fromCat({x:296,y:52});b.style.left=h.x+'px';b.style.top=h.y+'px';
   b.addEventListener('animationend',()=>b.remove());$('bubbles').appendChild(b);
+  const tran=h.x+b.offsetWidth*1.02-590;if(tran>0)b.style.left=Math.max(8+b.offsetWidth*.1,h.x-tran)+'px';
 }
 
 /* ---------- hành vi: mỗi hành vi là một đoạn thời gian, khung hình đọc tiến độ để đặt dáng ---------- */
@@ -915,7 +916,7 @@ function remind(i){const r=REMINDS[i%REMINDS.length];r.act();bubble(r.text,true)
 function activity(){const t=performance.now();if(t-lastAct>5*60000){sessionStart=t;remindN=0;}lastAct=t;}
 
 /* ---------- chọn bé: lần đầu mở app thì hỏi ngay trong khung ---------- */
-// thứ tự này phải khớp với danh sách việc trong menu (main.rs, PET_ACTS)
+// thứ tự này phải khớp với danh sách việc trong menu (main.rs, CAT_ACTS và DOG_ACTS)
 const ACTS=['meow','groom','yawn','knead','stretch','bfly','bark','ball','scratch','pant','blink','bunt','tilt','shake','howl'];
 function openPicker(){endBeh(true);if(asleep)wake();picking=true;$('chonBe').hidden=false;}
 function closePicker(){picking=false;$('chonBe').hidden=true;}
@@ -946,8 +947,12 @@ if(T){
         px=e.x;py=e.y;lookAt((e.x-wx)/sf/k,(e.y-wy)/sf/k);break;
     }});
   T.event.listen('pet-colors',({payload:c})=>meoApplyColors(c));
+  // app báo việc đang làm (đang hỏi bản mới, mở app lần hai...): bé nói ra bằng bong bóng
+  T.event.listen('pet-say',({payload:t})=>{if(!picking){wake();bubble(t,t.length>18);}});
   T.event.listen('pet-setting',({payload:s})=>{
-    if(s.name==='privacy')setPrivacy(!!s.value);
+    if(s.name==='privacy'){setPrivacy(!!s.value);store.set('privacy',!!s.value);
+      bubble(s.value?'Riêng tư: bé thôi hiện phím bạn gõ':'Hết riêng tư, bé gõ theo lại nha',true);}
+    if(s.name==='lock')bubble(s.value?'Đã khóa: chuột bấm xuyên qua bé. Mở lại: Ctrl+Alt+L hoặc biểu tượng ở khay':'Mở khóa rồi, kéo bé được nha',true);
     if(s.name==='opacity'){document.body.style.opacity=s.value;store.set('opacity',s.value);}
     if(s.name==='size')store.set('size',s.value);
     if(s.name==='eyes'){eyesFollow=!!s.value;store.set('eyes',eyesFollow);}
@@ -961,8 +966,9 @@ if(T){
     if(s.name==='accessory'){accessory=['auto','none','santa','glasses','scarf','bow'][s.value]||'auto';store.set('accessory',accessory);applyAcc();}
   });
   IDLE=store.get('sleepAfter',60000);reminders=store.get('reminders',true);accessory=store.get('accessory','auto');
+  if(store.get('privacy',false))setPrivacy(true);
   // báo cho menu biết các tùy chọn đang bật, để dấu tích trong menu khớp với thực tế
-  T.core.invoke('sync_menu',{s:{sleepAfter:Math.round(IDLE/1000),reminders,accessory,eyes:eyesFollow,green:store.get('green',false),autohide:store.get('autohide',true)}}).catch(()=>{});
+  T.core.invoke('sync_menu',{s:{sleepAfter:Math.round(IDLE/1000),reminders,accessory,eyes:eyesFollow,green:store.get('green',false),autohide:store.get('autohide',true),privacy,size:store.get('size',300),opacity:store.get('opacity',1)}}).catch(()=>{});
   // mở lại đúng chỗ, đúng cỡ lần trước, nếu chỗ đó vẫn nằm trong một màn hình đang cắm
   (async()=>{try{
     const w=store.get('size',null);if(w)await win.setSize(new T.dpi.LogicalSize(w,w*500/600));
