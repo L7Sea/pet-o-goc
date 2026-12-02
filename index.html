@@ -445,6 +445,18 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
           <button type="button" data-be="dog" aria-pressed="false" aria-disabled="true">Cún</button>
         </div>
       </div>
+      <script>
+      // link chia sẻ từ Xưởng của bé (?be=MÃ&ten=Tên): khung thử hiện đúng bé bạn bè gửi
+      (() => {
+        const q = new URLSearchParams(location.search), ma = (q.get('be') || '').trim(), ten = (q.get('ten') || '').trim().slice(0, 20);
+        if (!/^(MEO|CUN)-?[0-9A-Z-]{10,60}$/i.test(ma)) return;
+        document.getElementById('demo').src = 'demo/?nhung=1&be=' + encodeURIComponent(ma) + (ten ? '&ten=' + encodeURIComponent(ten) : '');
+        const goi = ten ? 'Bé ' + ten : 'Bé này';
+        document.getElementById('hoi-be').textContent = goi + ' do bạn bè gửi nè!';
+        document.getElementById('goi-y').textContent = goi + ' của bạn bè. Gõ thử đi!';
+        // cài app rồi dán cả link này vào Xưởng của bé (thẻ Mã bé) là nuôi được bé này
+      })();
+      </script>
       <div class="dieu-khien" role="group" aria-label="Điều khiển bé">
         <button class="nut nut-phu nut-nho" type="button" id="tu-go" aria-disabled="true">Cho bé tự gõ</button>
         <button class="nut nut-phu nut-nho" type="button" id="lam-tro" aria-disabled="true">Làm một trò</button>

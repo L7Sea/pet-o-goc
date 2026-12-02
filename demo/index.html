@@ -16,6 +16,7 @@
   --dbase:#FCFBFA;--dshade:#DCE2E7;--dfur:#BFC7CE;--dnose:#2B2523;
   --mouthin:#6B2A2C;--tongue:#F78389;--tongue-line:#C95960;
   --kbcase:#2B2826;--kcap:#F4EEE2;--kacc:#E8862F;--mouse:#F4EEE2;--ball:#E5533D;
+  --eye2:var(--eye);--dmark:#C9D0D6;--deye:#221E1D;--deye2:#221E1D;--dear:#F3B7B4;--dline:#8A817C;--dkhep:#221E1D;--dem:#E9A3AE;--dem-vien:#B9707E;
   --bong:#FFFAF0;--bong-chu:#2B2523;
   --f-tieu-de:"Segoe UI",system-ui,sans-serif;--f-than:"Segoe UI",system-ui,sans-serif;
 }
@@ -39,7 +40,7 @@ kbd{font:600 13px/1 var(--f-than);padding:2px 7px;border-radius:6px;border:1.5px
 #stage>*{position:absolute;left:0;top:0}
 #back,#front{width:600px;height:500px;overflow:visible}
 #front{pointer-events:none}
-[data-pet=cat]{--arm:var(--base)}[data-pet=dog]{--arm:var(--dbase);--line:#8A817C}
+[data-pet=cat]{--arm:var(--base);--mark:var(--p1)}[data-pet=dog]{--arm:var(--dbase);--line:var(--dline);--mark:var(--dmark)}
 .pet-cat,.pet-dog{display:none}
 [data-pet=cat] .pet-cat,[data-pet=dog] .pet-dog{display:inline}
 
@@ -55,7 +56,7 @@ kbd{font:600 13px/1 var(--f-than);padding:2px 7px;border-radius:6px;border:1.5px
 .key.on{background:color-mix(in srgb,var(--kacc),#fff 25%);box-shadow:0 1px 0 color-mix(in srgb,var(--kcap),#000 30%);transform:translateY(2px);transition-duration:.02s}
 .key.acc.on{background:#ffb05c}
 #kb.thump{animation:thump .2s ease-out}
-@keyframes thump{0%{top:352px}35%{top:357px}100%{top:352px}}
+@keyframes thump{0%{margin-top:0}35%{margin-top:5px}100%{margin-top:0}}
 
 .ghost{position:absolute;left:0;top:0;min-width:36px;height:34px;padding:0 9px;border-radius:8px;
   background:rgba(255,251,240,.85);border:2px solid rgba(43,37,35,.42);box-shadow:0 3px 0 rgba(43,37,35,.18);
@@ -103,15 +104,27 @@ kbd{font:600 13px/1 var(--f-than);padding:2px 7px;border-radius:6px;border:1.5px
 @keyframes clone{0%{opacity:0}15%{opacity:.5}75%{opacity:.5}100%{opacity:0}}
 @keyframes fadeOnly{0%{opacity:0}10%{opacity:1}85%{opacity:1}100%{opacity:0}}
 .acc{display:none}
-[data-acc=santa] .acc-santa,[data-acc=glasses] .acc-glasses,[data-acc=scarf] .acc-scarf,[data-acc=bow] .acc-bow{display:inline}
+[data-acc=santa] .acc-santa,[data-acc=glasses] .acc-glasses,[data-acc=scarf] .acc-scarf,[data-acc=bow] .acc-bow,[data-acc=aodai] .acc-aodai,[data-acc=denlong] .acc-denlong{display:inline}
+[data-acc=aodai] .af{fill:#C8102E!important}
+.den-dua{transform-origin:0 -50px;animation:duaDen 2.6s ease-in-out infinite alternate}
+@keyframes duaDen{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 
+/* xưởng của bé: hoa văn, đệm, cốc nước, bàn phím đèn */
+.hoa{display:none}
+[data-hoa=dom] .hoa-dom,[data-hoa=soc] .hoa-soc,[data-hoa=mat] .hoa-mat,[data-hoa=yem] .hoa-yem{display:inline}
+[data-hoa=tat] .paw>ellipse,[data-hoa=tat] .chan{fill:#FBF8F3!important}
+[data-hoa=mat] .tai-ngoai{fill:var(--mark)!important}
+#dem,#coc{display:none}
+[data-dem] #dem,[data-coc] #coc{display:inline}
+#coc{pointer-events:auto;cursor:pointer}
+#kb.rgb .key.on,#kb.rgb .key.acc.on{background:hsl(var(--h,30) 92% 62%);box-shadow:0 0 12px 2px hsl(var(--h,30) 92% 60% / .75)}
 #demoBar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding-block:8px 14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 #demoBar button,#demoBar select{font:600 14px var(--f-than);min-height:44px;padding:0 15px;border-radius:22px;border:2px solid var(--vien);background:var(--nut);color:var(--nut-chu);cursor:pointer}
 #demoBar button[aria-pressed=true]{background:var(--nut-on);color:var(--nut-on-chu)}
 button:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 #viec{display:contents}
 @media (prefers-reduced-motion:reduce){.asleep .z,.shake #headWrap,.ghost,.bubble,.drop,.speed path,.wing{animation-duration:.01s}
-  .pop,.fall,.rise,.burst{animation-name:fadeOnly}.waveflag{animation:none}}
+  .pop,.fall,.rise,.burst{animation-name:fadeOnly}.waveflag,.den-dua{animation:none}}
 /* trong app: nền trong suốt, không có thanh nút demo */
 .web body{background:var(--san)}
 html:not(.web) #demoBar{display:none}
@@ -139,13 +152,19 @@ html:not(.web) #demoBar{display:none}
         <clipPath id="cBodyCat"><path class="bodyCatD"/></clipPath>
         <clipPath id="cHeadCat"><ellipse cx="0" cy="0" rx="76" ry="62"/></clipPath>
         <clipPath id="cBodyDog"><path class="bodyDogD"/></clipPath>
+        <clipPath id="cRuffDog"><path class="ruffDog"/></clipPath>
+        <clipPath id="cHeadDog"><path class="headDogD"/></clipPath>
+        <clipPath id="cCoc"><path d="M -17,-24 L -14,22 C -13,26 13,26 14,22 L 17,-24 Z"/></clipPath>
       </defs>
       <g id="cat" transform="translate(-10 -26) scale(1.1)">
+        <!-- đệm ngồi -->
+        <g id="dem"><ellipse cx="245" cy="396" rx="136" ry="26" style="fill:var(--dem);stroke:var(--dem-vien)" stroke-width="3"/>
+          <ellipse cx="245" cy="392" rx="116" ry="17" fill="none" style="stroke:var(--dem-vien)" stroke-width="2" stroke-dasharray="7 6" opacity=".7"/></g>
         <!-- ================= MÈO ================= -->
         <g class="pet-cat">
           <path class="tail tailCat ln" style="fill:var(--tail)" stroke-width="3.4"/>
           <g class="breath">
-            <g style="fill:var(--base)" class="ln" stroke-width="3.2">
+            <g style="fill:var(--base)" class="ln chan" stroke-width="3.2">
               <ellipse cx="180" cy="384" rx="23" ry="12"/><ellipse cx="310" cy="384" rx="23" ry="12"/>
             </g>
             <path d="M 172,388 v -7 M 182,390 v -7 M 300,390 v -7 M 310,390 v -7" class="ln" stroke-width="2.4" fill="none" opacity=".6"/>
@@ -153,6 +172,16 @@ html:not(.web) #demoBar{display:none}
             <g clip-path="url(#cBodyCat)">
               <path d="M 292,214 C 334,236 344,300 326,352 C 304,358 282,322 280,292 C 278,262 284,234 292,214 Z" style="fill:var(--p1)"/>
               <path d="M 160,206 C 188,210 192,242 174,266 C 162,262 154,234 160,206 Z" style="fill:var(--p1)"/>
+              <g class="hoa hoa-dom" style="fill:var(--mark)"><ellipse cx="204" cy="300" rx="14" ry="11"/><ellipse cx="292" cy="330" rx="16" ry="12"/><ellipse cx="180" cy="348" rx="11" ry="9"/><ellipse cx="306" cy="262" rx="10" ry="8"/><ellipse cx="226" cy="352" rx="8" ry="6"/></g>
+              <g class="hoa hoa-soc" fill="none" style="stroke:var(--mark)" stroke-width="9" stroke-linecap="round"><path d="M 156,236 q 16,8 30,2"/><path d="M 150,276 q 18,10 34,2"/><path d="M 150,318 q 18,10 34,2"/><path d="M 334,236 q -16,8 -30,2"/><path d="M 340,276 q -18,10 -34,2"/><path d="M 340,318 q -18,10 -34,2"/></g>
+              <path class="hoa hoa-mat" d="M 140,170 H 196 C 190,240 186,300 196,400 H 140 Z M 350,170 H 294 C 300,240 304,300 294,400 H 350 Z" style="fill:var(--mark)" opacity=".9"/>
+              <path class="hoa hoa-yem" d="M 200,180 C 206,236 222,272 245,282 C 268,272 284,236 290,180 Z" fill="#FBF8F3"/>
+              <g class="acc acc-aodai">
+                <rect x="120" y="180" width="250" height="260" fill="#C8102E"/>
+                <g fill="#F6C343" opacity=".85"><circle cx="196" cy="250" r="7"/><circle cx="290" cy="290" r="7"/><circle cx="214" cy="330" r="6"/><circle cx="300" cy="220" r="5"/><circle cx="180" cy="300" r="5"/></g>
+                <path d="M 245,186 C 262,202 282,210 300,214" fill="none" stroke="#F6C343" stroke-width="5" stroke-linecap="round"/>
+                <path d="M 200,180 C 220,194 270,194 290,180" fill="none" stroke="#F6C343" stroke-width="9" stroke-linecap="round"/>
+              </g>
               <path d="M 196,330 C 214,350 232,356 245,350 C 258,356 276,350 294,330" fill="none" class="ln" stroke-width="2" opacity=".25"/>
             </g>
             <path class="bodyCatD ln" fill="none" stroke-width="3.4"/>
@@ -173,12 +202,33 @@ html:not(.web) #demoBar{display:none}
           <path class="tail tailDog ln" style="fill:var(--dbase)" stroke-width="3.6"/>
           <path class="tailFur" fill="none" style="stroke:var(--dfur)" stroke-width="3" stroke-linecap="round"/>
           <g class="breath">
-            <g class="ln" style="fill:var(--dbase)" stroke-width="3.2"><path class="hindL"/><path class="hindR"/></g>
+            <g class="ln chan" style="fill:var(--dbase)" stroke-width="3.2"><path class="hindL"/><path class="hindR"/></g>
             <path d="M 168,392 v -8 M 180,394 v -8 M 310,394 v -8 M 322,392 v -8" class="ln" stroke-width="2.4" fill="none" opacity=".7"/>
             <path class="bodyDogD ln" style="fill:var(--dbase)" stroke-width="3.4"/>
-            <g clip-path="url(#cBodyDog)"><path class="bellyDog" style="fill:var(--dshade)" opacity=".45"/></g>
+            <g clip-path="url(#cBodyDog)"><path class="bellyDog" style="fill:var(--dshade)" opacity=".45"/>
+              <g class="hoa hoa-dom" style="fill:var(--mark)"><ellipse cx="196" cy="300" rx="18" ry="14"/><ellipse cx="300" cy="334" rx="20" ry="15"/><ellipse cx="176" cy="352" rx="12" ry="10"/><ellipse cx="316" cy="280" rx="11" ry="9"/></g>
+              <g class="hoa hoa-soc" fill="none" style="stroke:var(--mark)" stroke-width="10" stroke-linecap="round"><path d="M 150,290 q 20,10 38,2"/><path d="M 148,330 q 20,10 38,2"/><path d="M 340,290 q -20,10 -38,2"/><path d="M 342,330 q -20,10 -38,2"/></g>
+              <path class="hoa hoa-mat" d="M 130,180 H 194 C 186,260 184,320 196,400 H 130 Z M 360,180 H 296 C 304,260 306,320 294,400 H 360 Z" style="fill:var(--mark)"/>
+              <path class="hoa hoa-yem" d="M 196,250 C 202,300 220,336 245,346 C 270,336 288,300 294,250 Z" fill="#FBF8F3"/>
+              <g class="acc acc-aodai">
+                <rect x="120" y="196" width="250" height="260" fill="#C8102E"/>
+                <g fill="#F6C343" opacity=".85"><circle cx="196" cy="266" r="7"/><circle cx="290" cy="306" r="7"/><circle cx="214" cy="346" r="6"/><circle cx="300" cy="236" r="5"/><circle cx="180" cy="316" r="5"/></g>
+                <path d="M 245,202 C 262,218 282,226 300,230" fill="none" stroke="#F6C343" stroke-width="5" stroke-linecap="round"/>
+                <path d="M 200,196 C 220,210 270,210 290,196" fill="none" stroke="#F6C343" stroke-width="9" stroke-linecap="round"/>
+              </g></g>
             <path d="M 236,312 q 9,8 18,0 M 230,330 q 15,10 30,0" fill="none" style="stroke:var(--dfur)" stroke-width="2.8" stroke-linecap="round"/>
             <path class="ruffDog ln" style="fill:var(--dbase)" stroke-width="3.4"/>
+            <g clip-path="url(#cRuffDog)">
+              <path class="hoa hoa-mat" d="M 130,170 H 200 C 196,210 196,240 204,290 H 130 Z M 360,170 H 290 C 294,210 294,240 286,290 H 360 Z" style="fill:var(--mark)"/>
+              <path class="hoa hoa-yem" d="M 204,196 C 210,236 226,262 245,268 C 264,262 280,236 286,196 Z" fill="#FBF8F3"/>
+              <g class="acc acc-aodai">
+                <rect x="120" y="176" width="250" height="260" fill="#C8102E"/>
+                <g fill="#F6C343" opacity=".85"><circle cx="196" cy="246" r="7"/><circle cx="290" cy="286" r="7"/><circle cx="214" cy="326" r="6"/><circle cx="300" cy="216" r="5"/><circle cx="180" cy="296" r="5"/></g>
+                <path d="M 245,182 C 262,198 282,206 300,210" fill="none" stroke="#F6C343" stroke-width="5" stroke-linecap="round"/>
+                <path d="M 200,176 C 220,190 270,190 290,176" fill="none" stroke="#F6C343" stroke-width="9" stroke-linecap="round"/>
+              </g>
+            </g>
+            <path class="ruffDog ln" fill="none" stroke-width="3.4"/>
             <g class="acc acc-scarf">
               <path d="M 166,240 C 196,270 294,270 324,240 L 328,262 C 294,294 196,294 162,262 Z" fill="#d6362b" stroke="#2B2523" stroke-width="2.4"/>
               <path d="M 178,252 L 182,274 M 206,260 L 208,282 M 236,264 L 236,286 M 262,264 L 262,286 M 290,260 L 288,282 M 312,250 L 308,272" stroke="#f6c86a" stroke-width="4" opacity=".9"/>
@@ -191,12 +241,12 @@ html:not(.web) #demoBar{display:none}
         <g id="headWrap"><g id="headT" transform="translate(245,148) rotate(-6)">
           <g class="pet-cat">
             <g class="earL" data-px="-36" data-py="-50">
-              <path d="M -62,-34 L -57,-86 Q -55,-94 -47,-88 L -12,-54 Z" style="fill:var(--base)" class="ln" stroke-width="3.2"/>
+              <path d="M -62,-34 L -57,-86 Q -55,-94 -47,-88 L -12,-54 Z" style="fill:var(--base)" class="ln tai-ngoai" stroke-width="3.2"/>
               <path d="M -53,-42 L -50,-75 Q -49,-80 -44,-76 L -24,-54 Z" style="fill:var(--ear)"/>
               <path d="M -50,-50 l 9,-3 M -48,-44 l 10,-1" fill="none" class="ln" stroke-width="1.6" opacity=".5"/>
             </g>
             <g class="earR" data-px="38" data-py="-54">
-              <path d="M 16,-56 L 54,-88 Q 62,-94 65,-84 L 64,-30 Z" style="fill:var(--base)" class="ln" stroke-width="3.2"/>
+              <path d="M 16,-56 L 54,-88 Q 62,-94 65,-84 L 64,-30 Z" style="fill:var(--base)" class="ln tai-ngoai" stroke-width="3.2"/>
               <path d="M 27,-53 L 50,-76 Q 55,-80 56,-73 L 55,-38 Z" style="fill:var(--ear)"/>
               <path d="M 48,-52 l -9,-3 M 48,-45 l -10,-1" fill="none" class="ln" stroke-width="1.6" opacity=".5"/>
             </g>
@@ -204,18 +254,21 @@ html:not(.web) #demoBar{display:none}
             <g clip-path="url(#cHeadCat)">
               <path d="M -86,-28 C -55,-56 -12,-54 -2,-26 C 6,-2 -8,28 -44,36 C -76,42 -90,15 -86,-28 Z" style="fill:var(--p1)"/>
               <path d="M 8,-66 C 48,-62 82,-32 82,8 C 62,14 40,2 28,-18 C 18,-36 12,-50 8,-66 Z" style="fill:var(--p2)"/>
+              <g class="hoa hoa-dom" style="fill:var(--mark)"><ellipse cx="-52" cy="-34" rx="9" ry="7"/><ellipse cx="46" cy="-44" rx="11" ry="8"/></g>
+              <g class="hoa hoa-soc" fill="none" style="stroke:var(--mark)" stroke-width="6" stroke-linecap="round"><path d="M -16,-58 l 5,16 M 2,-62 v 18 M 20,-58 l -5,16"/><path d="M -78,-4 h 18 M -78,8 h 14 M 78,-8 h -18 M 78,4 h -14"/></g>
+              <ellipse class="hoa hoa-mat" cx="4" cy="16" rx="34" ry="28" style="fill:var(--mark)" opacity=".9"/>
             </g>
             <path class="headCatD ln" fill="none" stroke-width="3.4"/>
-            <ellipse cx="-46" cy="24" rx="13" ry="7" fill="#F4A3A6" opacity=".4"/><ellipse cx="54" cy="18" rx="12" ry="7" fill="#F4A3A6" opacity=".4"/>
+            <ellipse class="ma" cx="-46" cy="24" rx="13" ry="7" fill="#F4A3A6" opacity=".4"/><ellipse class="ma" cx="54" cy="18" rx="12" ry="7" fill="#F4A3A6" opacity=".4"/>
             <g class="eyeO">
               <g class="eye" data-cx="-24" data-cy="-2">
-                <ellipse cx="-24" cy="-2" rx="19" ry="22" style="fill:var(--eye)" class="ln" stroke-width="3"/>
+                <ellipse class="trong ln" cx="-24" cy="-2" rx="19" ry="22" style="fill:var(--eye)" stroke-width="3"/>
                 <ellipse class="pup" data-cx="-21" data-cy="-1" data-rx="7.5" cx="-21" cy="-1" rx="7.5" ry="14" fill="#141210"/>
                 <ellipse class="hl" data-dx="5" data-dy="-12" cx="-16" cy="-13" rx="4.4" ry="6.6" fill="#FFFFFF"/>
                 <circle class="hl2" data-dx="-4" data-dy="8" cx="-25" cy="7" r="2" fill="#FFFFFF" opacity=".8"/>
               </g>
               <g class="eye" data-cx="34" data-cy="-6">
-                <ellipse cx="34" cy="-6" rx="17" ry="21" style="fill:var(--eye)" class="ln" stroke-width="3"/>
+                <ellipse class="trong ln" cx="34" cy="-6" rx="17" ry="21" style="fill:var(--eye2)" stroke-width="3"/>
                 <ellipse class="pup" data-cx="37" data-cy="-5" data-rx="7" cx="37" cy="-5" rx="7" ry="13.4" fill="#141210"/>
                 <ellipse class="hl" data-dx="5" data-dy="-11" cx="42" cy="-16" rx="4" ry="6" fill="#FFFFFF"/>
                 <circle class="hl2" data-dx="-4" data-dy="8" cx="33" cy="3" r="1.8" fill="#FFFFFF" opacity=".8"/>
@@ -227,10 +280,10 @@ html:not(.web) #demoBar{display:none}
             <g class="tongueG"><path class="tongue" style="fill:var(--tongue)" stroke="#3A322C" stroke-width="2.2" stroke-linejoin="round"/><path class="groove" fill="none" style="stroke:var(--tongue-line)" stroke-width="1.8" stroke-linecap="round"/></g>
             <path d="M 2,20 V 24 M -9,23 Q -4,30 2,24 Q 8,30 13,23" fill="none" class="ln" stroke-width="2.6"/>
             <path d="M -5,13 Q 2,11 9,13 Q 8,18 2,21 Q -4,18 -5,13 Z" style="fill:var(--nose)" class="ln" stroke-width="2"/>
-            <g class="ln" fill="none" stroke-width="1.5" opacity=".6">
-              <path d="M -38,30 Q -52,34 -66,40"/><path d="M -36,37 Q -50,43 -64,52"/><path d="M -34,44 Q -47,52 -58,62"/>
-              <path d="M 44,22 Q 60,23 76,27"/><path d="M 44,29 Q 60,32 76,38"/><path d="M 43,36 Q 58,41 72,49"/>
-            </g>
+            <g class="ln rau" data-x="-36" data-y="37" fill="none" stroke-width="1.5" opacity=".6">
+              <path d="M -38,30 Q -52,34 -66,40"/><path d="M -36,37 Q -50,43 -64,52"/><path d="M -34,44 Q -47,52 -58,62"/></g>
+            <g class="ln rau" data-x="44" data-y="29" fill="none" stroke-width="1.5" opacity=".6">
+              <path d="M 44,22 Q 60,23 76,27"/><path d="M 44,29 Q 60,32 76,38"/><path d="M 43,36 Q 58,41 72,49"/></g>
             <g class="sweat"><path class="drop" d="M 74,-30 q 6,9 0,13 q -6,-4 0,-13 Z" fill="#7cc8f2" stroke="#2B2523" stroke-width="1.4"/><path class="drop d2" d="M 66,-12 q 5,8 0,11 q -5,-3 0,-11 Z" fill="#7cc8f2" stroke="#2B2523" stroke-width="1.4"/></g>
             <g class="acc acc-glasses" fill="rgba(255,255,255,.16)" stroke="#2B2523" stroke-width="3.2">
               <circle cx="-24" cy="-2" r="25"/><circle cx="34" cy="-6" r="23"/><path d="M 1,-6 Q 5,-12 11,-8" fill="none"/><path d="M -49,-4 L -70,-12 M 57,-8 L 74,-16" fill="none"/></g>
@@ -245,33 +298,40 @@ html:not(.web) #demoBar{display:none}
 
           <g class="pet-dog">
             <path class="headDogD ln" style="fill:var(--dbase)" stroke-width="3.4"/>
+            <g clip-path="url(#cHeadDog)">
+              <path class="hoa hoa-mat" d="M -110,-100 H 110 V 12 C 90,6 72,-4 58,-22 C 48,-36 30,-42 16,-36 C 8,-32 4,-42 0,-58 C -4,-42 -8,-32 -16,-36 C -30,-42 -48,-36 -58,-22 C -72,-4 -90,6 -110,12 Z" style="fill:var(--mark)"/>
+              <g class="hoa hoa-dom" style="fill:var(--mark)"><ellipse cx="-32" cy="-16" rx="23" ry="21"/><ellipse cx="46" cy="-46" rx="11" ry="8"/></g>
+              <g class="hoa hoa-soc" fill="none" style="stroke:var(--mark)" stroke-width="7" stroke-linecap="round"><path d="M -14,-62 l 5,16 M 2,-66 v 18 M 18,-62 l -5,16"/></g>
+              <path class="hoa hoa-yem" d="M -60,40 C -40,20 40,20 60,40 V 90 H -60 Z" fill="#FBF8F3"/>
+            </g>
+            <path class="headDogD ln" fill="none" stroke-width="3.4"/>
             <g class="earL" data-px="-46" data-py="-52">
-              <path d="M -70,-26 C -86,-56 -86,-90 -74,-98 C -64,-104 -42,-82 -25,-60 L -34,-44 L -58,-24 Z" style="fill:var(--dbase)"/>
+              <path class="tai-ngoai" d="M -70,-26 C -86,-56 -86,-90 -74,-98 C -64,-104 -42,-82 -25,-60 L -34,-44 L -58,-24 Z" style="fill:var(--dbase)"/>
               <path d="M -70,-26 C -86,-56 -86,-90 -74,-98 C -64,-104 -42,-82 -25,-60" fill="none" class="ln" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M -68,-42 C -76,-64 -75,-84 -69,-88 C -62,-91 -50,-76 -42,-60 Z" style="fill:var(--ear)"/>
+              <path d="M -68,-42 C -76,-64 -75,-84 -69,-88 C -62,-91 -50,-76 -42,-60 Z" style="fill:var(--dear)"/>
             </g>
             <g class="earR" data-px="46" data-py="-52">
-              <path d="M 70,-26 C 86,-56 86,-90 74,-98 C 64,-104 42,-82 25,-60 L 34,-44 L 58,-24 Z" style="fill:var(--dbase)"/>
+              <path class="tai-ngoai" d="M 70,-26 C 86,-56 86,-90 74,-98 C 64,-104 42,-82 25,-60 L 34,-44 L 58,-24 Z" style="fill:var(--dbase)"/>
               <path d="M 70,-26 C 86,-56 86,-90 74,-98 C 64,-104 42,-82 25,-60" fill="none" class="ln" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M 68,-42 C 76,-64 75,-84 69,-88 C 62,-91 50,-76 42,-60 Z" style="fill:var(--ear)"/>
+              <path d="M 68,-42 C 76,-64 75,-84 69,-88 C 62,-91 50,-76 42,-60 Z" style="fill:var(--dear)"/>
             </g>
             <ellipse cx="0" cy="18" rx="32" ry="20" style="fill:var(--dshade)" opacity=".35"/>
             <ellipse cx="-30" cy="-32" rx="5" ry="3" style="fill:var(--dfur)"/><ellipse cx="30" cy="-34" rx="5" ry="3" style="fill:var(--dfur)"/>
-            <ellipse cx="-52" cy="14" rx="15" ry="8" fill="#F4A3A6" opacity=".45"/><ellipse cx="52" cy="12" rx="15" ry="8" fill="#F4A3A6" opacity=".45"/>
+            <ellipse class="ma" cx="-52" cy="14" rx="15" ry="8" fill="#F4A3A6" opacity=".45"/><ellipse class="ma" cx="52" cy="12" rx="15" ry="8" fill="#F4A3A6" opacity=".45"/>
             <g class="eyeO">
               <g class="eye" data-cx="-30" data-cy="-12">
-                <ellipse class="pup" data-cx="-30" data-cy="-12" cx="-30" cy="-12" rx="8.4" ry="9.6" fill="#221E1D"/>
+                <ellipse class="pup" data-cx="-30" data-cy="-12" cx="-30" cy="-12" rx="8.4" ry="9.6" style="fill:var(--deye)"/>
                 <circle class="hl" data-dx="2.6" data-dy="-3.6" cx="-27.4" cy="-15.6" r="3" fill="#FFFFFF"/>
                 <circle class="hl2" data-dx="-3" data-dy="4" cx="-33" cy="-8" r="1.3" fill="#FFFFFF" opacity=".8"/>
               </g>
               <g class="eye" data-cx="30" data-cy="-14">
-                <ellipse class="pup" data-cx="30" data-cy="-14" cx="30" cy="-14" rx="8.4" ry="9.6" fill="#221E1D"/>
+                <ellipse class="pup" data-cx="30" data-cy="-14" cx="30" cy="-14" rx="8.4" ry="9.6" style="fill:var(--deye2)"/>
                 <circle class="hl" data-dx="2.6" data-dy="-3.6" cx="32.6" cy="-17.6" r="3" fill="#FFFFFF"/>
                 <circle class="hl2" data-dx="-3" data-dy="4" cx="27" cy="-10" r="1.3" fill="#FFFFFF" opacity=".8"/>
               </g>
             </g>
-            <g class="eyeC" fill="none" style="stroke:#221E1D" stroke-width="3.6" stroke-linecap="round"><path d="M -40,-12 Q -30,-5 -20,-12"/><path d="M 20,-14 Q 30,-7 40,-14"/></g>
-            <g class="eyeH" fill="none" style="stroke:#221E1D" stroke-width="3.6" stroke-linecap="round"><path d="M -40,-9 Q -30,-20 -20,-9"/><path d="M 20,-11 Q 30,-22 40,-11"/></g>
+            <g class="eyeC" fill="none" style="stroke:var(--dkhep)" stroke-width="3.6" stroke-linecap="round"><path d="M -40,-12 Q -30,-5 -20,-12"/><path d="M 20,-14 Q 30,-7 40,-14"/></g>
+            <g class="eyeH" fill="none" style="stroke:var(--dkhep)" stroke-width="3.6" stroke-linecap="round"><path d="M -40,-9 Q -30,-20 -20,-9"/><path d="M 20,-11 Q 30,-22 40,-11"/></g>
             <path class="mouthO" style="fill:var(--mouthin)" stroke="#3A322C" stroke-width="3" stroke-linejoin="round"/>
             <g class="fangs" fill="#FFFFFF" stroke="#3A322C" stroke-width="1.4" stroke-linejoin="round"><path d="M -17,28 l 4,8 l 4,-7 Z"/><path d="M 17,28 l -4,8 l -4,-7 Z"/></g>
             <g class="tongueG"><path class="tongue" style="fill:var(--tongue)" stroke="#3A322C" stroke-width="3" stroke-linejoin="round"/><path class="groove" fill="none" style="stroke:var(--tongue-line)" stroke-width="2.4" stroke-linecap="round"/></g>
@@ -316,6 +376,23 @@ html:not(.web) #demoBar{display:none}
       <g class="speed" stroke="#2B2523" stroke-width="2.6" stroke-linecap="round"><path d="M 150,330 l -22,-8 M 146,346 l -26,-2 M 152,362 l -20,6"/><path d="M 440,330 l 22,-8 M 444,346 l 26,-2 M 438,362 l 20,6"/></g>
       <g id="bflies"></g>
       <g id="fx"></g>
+      <g class="acc acc-denlong" transform="translate(96 150)">
+        <circle r="54" fill="#FFD36B" opacity=".22"/>
+        <path d="M 0,-150 V -44" stroke="#6B4A2E" stroke-width="2.4"/>
+        <g class="den-dua">
+          <path d="M 0,-50 L 12,-16 L 48,-15 L 19,7 L 30,42 L 0,21 L -30,42 L -19,7 L -48,-15 L -12,-16 Z" fill="#E5533D" stroke="#2B2523" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M 0,-50 L 0,21 M 48,-15 L -19,7 M -48,-15 L 19,7 M 30,42 L -12,-16 M -30,42 L 12,-16" stroke="#F6C343" stroke-width="1.6" opacity=".8"/>
+          <circle r="9" fill="#FFE9A8" opacity=".9"/>
+          <path d="M -30,42 l -4,22 M -26,44 l -1,20 M 30,42 l 4,22 M 26,44 l 1,20" stroke="#F6C343" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g id="coc" transform="translate(566 428)" role="img" aria-label="Cốc nước">
+        <ellipse cx="0" cy="26" rx="22" ry="5" fill="#161413" opacity=".14"/>
+        <g clip-path="url(#cCoc)"><rect x="-20" y="-30" width="40" height="60" fill="#EAF6FC"/><rect id="nuoc" x="-20" y="-20" width="40" height="50" fill="#7CC8F2"/><rect id="nuocMat" x="-20" y="-20" width="40" height="3" fill="#B9E3F8"/></g>
+        <path d="M -17,-24 L -14,22 C -13,26 13,26 14,22 L 17,-24" fill="none" stroke="#2B2523" stroke-width="2.6" stroke-linejoin="round"/>
+        <ellipse cx="0" cy="-24" rx="17" ry="4" fill="none" stroke="#2B2523" stroke-width="2.4"/>
+        <path d="M -9,-14 L -7,14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      </g>
       <g id="ball" style="display:none"><ellipse cx="0" cy="17" rx="14" ry="4" fill="#161413" opacity=".15"/><g id="ballR"><circle r="15" style="fill:var(--ball)" stroke="#2B2523" stroke-width="2.6"/><path d="M -13,-6 C -4,-2 4,-2 13,-6 M -13,6 C -4,2 4,2 13,6" fill="none" stroke="#FFF6E8" stroke-width="3" stroke-linecap="round"/></g></g>
     </svg>
     <div id="ghosts"></div>
@@ -333,14 +410,15 @@ html:not(.web) #demoBar{display:none}
   <button id="bSleep" type="button">Ngủ ngay</button>
   <button id="bPriv" type="button" aria-pressed="false">Riêng tư</button>
   <button id="bRemind" type="button">Thử nhắc nghỉ</button>
-  <select id="sAcc" aria-label="Phụ kiện"><option value="auto">Phụ kiện theo mùa</option><option value="none">Không đeo gì</option><option value="santa">Mũ Noel</option><option value="glasses">Kính tròn</option><option value="scarf">Khăn quàng</option><option value="bow">Nơ hồng</option></select>
+  <select id="sAcc" aria-label="Phụ kiện"><option value="auto">Phụ kiện theo mùa</option><option value="none">Không đeo gì</option><option value="santa">Mũ Noel</option><option value="glasses">Kính tròn</option><option value="scarf">Khăn quàng</option><option value="bow">Nơ hồng</option><option value="aodai">Áo dài Tết</option><option value="denlong">Đèn ông sao</option></select>
 </div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const st=$('stage'),kb=$('kb'),ghosts=$('ghosts'),wrap=$('wrap');
-const T=window.__TAURI__;               // có = chạy trong app, không có = mở bằng trình duyệt để thử
+// có = chạy trong app; không có = mở bằng trình duyệt, hoặc là khung xem thử trong Xưởng của bé (?xuong=1)
+const T=/[?&]xuong=/.test(location.search)?null:window.__TAURI__;
 if(!T)document.documentElement.classList.add('web');
 let IDLE=T?60000:40000;const DREAM=8000;   // IDLE: ngồi yên bao lâu thì ngủ (0 = không bao giờ), chỉnh trong menu
 const store={get(k2,d){try{const v=localStorage.getItem('meo-'+k2);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k2,v){try{localStorage.setItem('meo-'+k2,JSON.stringify(v));}catch(e){}}};
@@ -411,11 +489,35 @@ const ROWS=[
  [['ShiftLeft','Shift',2.25,'mod'],...LK('ZXCVBNM'),['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','Shift',1.75,'mod'],['ArrowUp','↑',1,'mod']],
  [['ControlLeft','Ctrl',1.25,'mod'],['MetaLeft','Win',1.25,'mod'],['AltLeft','Alt',1.25,'mod'],['Space','space',6.25],['AltRight','Alt',1,'mod'],['ControlRight','Ctrl',1,'mod'],['ArrowLeft','←',1,'mod'],['ArrowDown','↓',1,'mod'],['ArrowRight','→',1,'mod']]
 ];
-const keys={},labels={};
-ROWS.forEach((row,y)=>{let x=0;row.forEach(([code,lab,w=1,cls])=>{
-  const el=document.createElement('div');el.className='key'+(cls?' '+cls:'');
-  el.style.cssText=`left:${12+x*U+1.5}px;top:${12+y*U+1.5}px;width:${w*U-3}px;height:${U-5}px`;
-  const sp=document.createElement('span');sp.textContent=lab;el.appendChild(sp);kb.appendChild(el);keys[code]=el;labels[code]=lab;x+=w;});});
+const ROWS60=[
+ [['Escape','Esc',1,'acc'],...DK,['Minus','-'],['Equal','='],['Backspace','⌫',2,'mod']],
+ ROWS[2],ROWS[3],
+ [['ShiftLeft','Shift',2.25,'mod'],...LK('ZXCVBNM'),['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','Shift',2.75,'mod']],
+ [['ControlLeft','Ctrl',1.25,'mod'],['MetaLeft','Win',1.25,'mod'],['AltLeft','Alt',1.25,'mod'],['Space','space',6.25],['AltRight','Alt',1.25,'mod'],['MetaRight','Fn',1.25,'mod'],['ContextMenu','☰',1.25,'mod'],['ControlRight','Ctrl',1.25,'mod']]];
+// cụm phím số: [mã, chữ, cột, hàng, rộng, cao, kiểu]
+const NUMPAD=[['NumLock','Num',0,1],['NumpadDivide','/',1,1],['NumpadMultiply','*',2,1],['NumpadSubtract','-',3,1,1,1,'mod'],
+ ['Numpad7','7',0,2],['Numpad8','8',1,2],['Numpad9','9',2,2],['NumpadAdd','+',3,2,1,2,'mod'],['Numpad4','4',0,3],['Numpad5','5',1,3],['Numpad6','6',2,3],
+ ['Numpad1','1',0,4],['Numpad2','2',1,4],['Numpad3','3',2,4],['NumpadEnter','⏎',3,4,1,2,'acc'],['Numpad0','0',0,5,2],['NumpadDecimal','.',2,5]];
+// phím không có trên bàn phím đang chọn thì chân đập vào phím gần nghĩa nhất
+const ALIAS={Delete:'Backspace',Backquote:'Escape',ArrowUp:'Slash',ArrowLeft:'AltRight',ArrowDown:'ContextMenu',ArrowRight:'ControlRight',MetaRight:'AltRight',ContextMenu:'ControlRight',
+  F11:'Minus',F12:'Equal',NumpadEnter:'Enter',NumpadAdd:'Equal',NumpadSubtract:'Minus',NumpadMultiply:'Digit8',NumpadDivide:'Slash',NumpadDecimal:'Period',NumLock:'Escape'};
+for(let i=0;i<10;i++){ALIAS['Numpad'+i]='Digit'+i;ALIAS['F'+(i+1)]='Digit'+((i+1)%10);}
+const keys={},labels={};let kbName='';
+function buildKb(name){
+  if(kbName===name)return;kbName=name;
+  kb.textContent='';for(const c in keys)delete keys[c];
+  const u=name==='full'?20:U,rows=name==='60'?ROWS60:ROWS;
+  const add=(code,lab,x,y,w,h,cls)=>{const el=document.createElement('div');el.className='key'+(cls?' '+cls:'');
+    el.style.cssText=`left:${12+x*u+1.5}px;top:${12+y*U+1.5}px;width:${w*u-3}px;height:${h*U-5}px`;
+    const sp=document.createElement('span');sp.textContent=lab;el.appendChild(sp);kb.appendChild(el);keys[code]=el;labels[code]=lab;};
+  let wMax=0;
+  rows.forEach((row,y)=>{let x=0;row.forEach(([code,lab,w=1,cls])=>{add(code,lab,x,y,w,1,cls);x+=w;});wMax=Math.max(wMax,x);});
+  if(name==='full'){for(const [code,lab,x,y,w=1,h=1,cls] of NUMPAD)add(code,lab,15.5+x,y,w,h,cls);wMax=19.5;}
+  for(const c in ALIAS)if(!keys[c]&&keys[ALIAS[c]]){keys[c]=keys[ALIAS[c]];labels[c]=labels[c]||c.replace(/^(Numpad|Arrow)/,'');}
+  const W=24+wMax*u,H=26+rows.length*U;
+  Object.assign(kb.style,{width:W+'px',height:H+'px',left:(340-W/2)+'px',top:(352+(176-H)/2)+'px'});
+}
+buildKb('75');
 
 let k=1,centers={},kbMid=300;
 const fit=()=>{
@@ -496,7 +598,7 @@ function startBeh(type){
 // lúc rảnh bé tự làm một việc, việc hay gặp ở thú thật thì ra nhiều hơn
 const IDLE_W={cat:{meow:18,bfly:14,groom:18,knead:12,blink:12,bunt:10,yawn:8,stretch:8},
               dog:{bark:16,ball:18,tilt:14,scratch:12,shake:10,howl:6,yawn:12,stretch:12}};
-function pickIdle(){const w=IDLE_W[pet];let r=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);
+function pickIdle(){const w={...IDLE_W[pet]},tw=tinh().w;for(const k2 in tw)if(k2 in w)w[k2]+=tw[k2];let r=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);
   for(const k2 in w){r-=w[k2];if(r<=0)return k2;}return Object.keys(w)[0];}
 function endBeh(silent){
   if(!beh)return;
@@ -504,9 +606,9 @@ function endBeh(silent){
   if(beh.type==='bfly'){beh.flies.forEach(f=>f.el.remove());P.L.down=P.R.down=false;}
   if(beh.type==='stretch')pose=null;
   beh=null;behEnd=performance.now();
-  if(!silent)nextIdle=(performance.now()-last)+rnd(11000,18000);
+  if(!silent)nextIdle=(performance.now()-last)+rnd(11000,18000)*tinh().idle;
 }
-function wake(){last=performance.now();nextIdle=rnd(9000,15000);if(beh&&(beh.type==='meow'||beh.type==='bark'))endBeh(true);if(asleep){asleep=false;st.classList.remove('asleep','shake');void st.offsetWidth;st.classList.add('shake');setTimeout(()=>st.classList.remove('shake'),650);}}
+function wake(){last=performance.now();nextIdle=rnd(9000,15000)*tinh().idle;if(beh&&(beh.type==='meow'||beh.type==='bark'))endBeh(true);if(asleep){asleep=false;if(BE.chu&&Math.random()<.5)setTimeout(()=>bubble('Chào '+BE.chu+'!'),700);st.classList.remove('asleep','shake');void st.offsetWidth;st.classList.add('shake');setTimeout(()=>st.classList.remove('shake'),650);}}
 function sleep(){endBeh(true);asleep=true;st.classList.add('asleep');}
 
 function ghost(code,at){
@@ -868,7 +970,16 @@ function eggKey(code){
 }
 
 let accessory='auto';
-function applyAcc(){if(performance.now()<tempAccUntil)return;let a=accessory;if(a==='auto'){const m=new Date().getMonth()+1;a=m===12?'santa':(m===1||m===2)?'scarf':'none';}st.dataset.acc=a;}
+// ngày Tết và Trung thu theo âm lịch Việt Nam (GMT+7), lưu bảng sẵn cho chắc
+const TET=['2026-02-17','2027-02-06','2028-01-26','2029-02-13','2030-02-03','2031-01-23','2032-02-11'];
+const TRUNG_THU=['2026-09-25','2027-09-15','2028-10-03','2029-09-22','2030-09-12','2031-10-01','2032-09-19'];
+function muaNay(d=new Date()){
+  const gan=(list,truoc,sau)=>list.some(x=>{const n=(d-new Date(x+'T00:00:00+07:00'))/864e5;return n>=-truoc&&n<sau+1;});
+  if(gan(TET,10,10))return 'aodai';
+  if(gan(TRUNG_THU,14,2))return 'denlong';
+  const m=d.getMonth()+1;return m===12?'santa':(m===1||m===2)?'scarf':'none';
+}
+function applyAcc(){if(performance.now()<tempAccUntil)return;let a=accessory;if(a==='auto')a=muaNay();st.dataset.acc=a;}
 
 /* ---------- gõ phím ---------- */
 const sideOf={};
@@ -911,10 +1022,11 @@ let reminders=true,sessionStart=performance.now(),lastAct=performance.now(),remi
 const REMIND_EVERY=20*60000;
 const REMINDS=[
   {text:'Cho mắt nghỉ chút: nhìn ra xa 20 giây nhé.',act:()=>{blinkUntil=performance.now()+900;}},
-  {text:'Uống ngụm nước đi nè!',act:()=>happy(1200)},
+  {text:'Uống ngụm nước đi nè!',act:()=>{happy(1200);setTimeout(rotNuoc,3000);}},   // cốc nước đầy lại
   {text:'Ngồi lâu rồi. Đứng dậy vươn vai, đi lại chút nào!',act:()=>startBeh('stretch')},
 ];
-function remind(i){const r=REMINDS[i%REMINDS.length];r.act();bubble(r.text,true);}
+// câu nhắc riêng của bạn chen vào vòng nhắc; có tên bạn thì bé gọi tên
+function remind(i){const list=BE.nhac?[...REMINDS,{text:BE.nhac,act:()=>happy(900)}]:REMINDS;const r=list[i%list.length];r.act();bubble(goi(r.text),true);}
 function activity(){const t=performance.now();if(t-lastAct>5*60000){sessionStart=t;remindN=0;}lastAct=t;}
 
 /* ---------- chọn bé: lần đầu mở app thì hỏi ngay trong khung ---------- */
@@ -949,6 +1061,8 @@ if(T){
         px=e.x;py=e.y;lookAt((e.x-wx)/sf/k,(e.y-wy)/sf/k);break;
     }});
   T.event.listen('pet-colors',({payload:c})=>meoApplyColors(c));
+  // Xưởng của bé gửi dáng, kiểu, tính nết mới
+  T.event.listen('pet-be',({payload:b})=>{applyBe(b);if(asleep)wake();});
   // app báo việc đang làm (đang hỏi bản mới, mở app lần hai...): bé nói ra bằng bong bóng
   T.event.listen('pet-say',({payload:t})=>{if(!picking){wake();bubble(t,t.length>18);}});
   T.event.listen('pet-setting',({payload:s})=>{
@@ -965,12 +1079,13 @@ if(T){
     if(s.name==='do'){const a=ACTS[s.value];if(a&&!picking)startBeh(a);}
     if(s.name==='pet'){const n=s.value?'dog':'cat';if(picking)closePicker();if(n!==pet)bindPet(n);}
     if(s.name==='reminders'){reminders=!!s.value;store.set('reminders',reminders);}
-    if(s.name==='accessory'){accessory=['auto','none','santa','glasses','scarf','bow'][s.value]||'auto';store.set('accessory',accessory);applyAcc();}
+    if(s.name==='accessory'){accessory=['auto','none','santa','glasses','scarf','bow','aodai','denlong'][s.value]||'auto';store.set('accessory',accessory);applyAcc();syncMenu();}
   });
   IDLE=store.get('sleepAfter',60000);reminders=store.get('reminders',true);accessory=store.get('accessory','auto');
   if(store.get('privacy',false))setPrivacy(true);
   // báo cho menu biết các tùy chọn đang bật, để dấu tích trong menu khớp với thực tế
-  T.core.invoke('sync_menu',{s:{sleepAfter:Math.round(IDLE/1000),reminders,accessory,eyes:eyesFollow,green:store.get('green',false),autohide:store.get('autohide',true),privacy,size:store.get('size',300),opacity:store.get('opacity',1)}}).catch(()=>{});
+  const syncMenu=()=>T.core.invoke('sync_menu',{s:{sleepAfter:Math.round(IDLE/1000),reminders,accessory,eyes:eyesFollow,green:store.get('green',false),autohide:store.get('autohide',true),privacy,size:store.get('size',300),opacity:store.get('opacity',1)}}).catch(()=>{});
+  syncMenu();
   // mở lại đúng chỗ, đúng cỡ lần trước, nếu chỗ đó vẫn nằm trong một màn hình đang cắm
   (async()=>{try{
     const w=store.get('size',null);if(w)await win.setSize(new T.dpi.LogicalSize(w,w*500/600));
@@ -985,6 +1100,7 @@ if(T){
   st.addEventListener('pointerdown',e=>{
     if(e.button!==0||e.target.closest('#chonBe'))return;
     if(e.target.id==='headHit'){petting=true;wake();return;}
+    if(e.target.closest('#coc')){rotNuoc();happy(900);bubble('Ực ực!');return;}
     win.startDragging();});
   addEventListener('pointerup',()=>{petting=false;});
   addEventListener('contextmenu',e=>{e.preventDefault();if(!picking)T.core.invoke('show_menu');});
@@ -1009,6 +1125,7 @@ if(T){
   st.addEventListener('pointerdown',e=>{
     if(e.target.closest('#kb')||e.target.closest('#chonBe'))return;wrap.focus({preventScroll:true});
     if(e.target.id==='headHit'){petting=true;wake();return;}
+    if(e.target.closest('#coc')){rotNuoc();happy(900);bubble(pick(['Ực ực!','Mát quá!']));return;}
     clickMouse(e.button,true);});
   addEventListener('pointerup',()=>{if(tap){press(tap,false);tap=null;}clickMouse(0,false);clickMouse(2,false);petting=false;});
   addEventListener('wheel',roll,{passive:true});
@@ -1068,6 +1185,103 @@ function drawArm(g,S,pStage,press,side,fluffy){
   g.querySelector('.slap').setAttribute('transform',tr);
   return {over,dir:Math.sign(P0.x-S.x)};
 }
+/* ---------- XƯỞNG CỦA BÉ: dáng từng phần, kiểu tai, đuôi, mắt, hoa văn, tính nết ----------
+   Mỗi phần phóng to nhỏ quanh chỗ nối với thân nên không rời ra. Không đổi tay. */
+let BE={dau:100,tai:100,mat:100,than:100,duoi:100,ma:100,rau:100,hoa:'',kTai:'',kDuoi:'',kMat:'',ten:'',chu:'',tinh:'',nhac:'',gio:0,coc:false,dem:false,phim:'75',rgb:false};
+let BW=1,HEAD_TF="",MS=1,khuya=false,cocAt=performance.now(),COC_MS=(window.__TAURI__?60:1.5)*60000;   // cốc nước cạn sau 60 phút (trang thử: 90 giây)
+const nuocEl=$('nuoc'),nuocMat=$('nuocMat');
+// idle: chờ lâu bao nhiêu mới tự làm việc; ngu: buồn ngủ (nhỏ là ngủ sớm); go: tốc độ chân gõ; bam: luôn dõi theo bạn; w: việc hay làm
+const TINH={'':{idle:1,ngu:1,go:1,bam:0,w:{}},
+  hieu:{idle:.5,ngu:1.6,go:1.25,bam:0,w:{ball:14,bfly:14,bark:8,meow:8,shake:8,howl:4,knead:4}},
+  luoi:{idle:1.8,ngu:.55,go:.75,bam:0,w:{yawn:18,stretch:12,blink:8,groom:6}},
+  bam:{idle:1,ngu:1,go:1,bam:1,w:{bunt:16,blink:12,tilt:12,meow:4,bark:4}}};
+const tinh=()=>TINH[BE.tinh]||TINH[''];
+// gọi tên bạn ở đầu câu nhắc: "Hải ơi, uống ngụm nước nè!"
+const goi=s=>BE.chu?BE.chu+' ơi, '+s.charAt(0).toLowerCase()+s.slice(1):s;
+// đuôi: [dài, cong, bông]
+const DUOI={cat:{'':[1,1,0],thang:[1,.35,0],cut:[.36,.6,5],cuon:[1,2.1,6]},dog:{'':[1,1,8],thang:[1,.4,8],cut:[.34,.7,10],cuon:[1,1.5,11]}};
+const mir=d=>d.replace(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g,(_,x,y)=>(-x)+','+y);
+// tai kiểu khác, vẽ bên trái, bên phải lật gương. Dây cung [A,B] nằm đúng trên viền đầu: hai đầu nét tai chạm viền đầu
+const TAI={
+  cat:{gap:{A:[-50.6,-46.2],B:[-21,-59.6],html:`<path class="tai-ngoai" d="M -50.6,-46.2 C -58,-64 -46,-80 -32,-76 C -20,-73 -16,-66 -21,-59.6 L -30,-46 Z" style="fill:var(--base)"/>
+    <path d="M -50.6,-46.2 C -58,-64 -46,-80 -32,-76 C -20,-73 -16,-66 -21,-59.6" fill="none" class="ln" stroke-width="3.2"/>
+    <path d="M -46,-70 C -40,-62 -33,-60 -25,-62" fill="none" class="ln" stroke-width="2.2" opacity=".55"/>`}},
+  dog:{
+    cup:{k:.4,html:`<path class="tai-ngoai" d="M -25,-60 C -40,-74 -72,-72 -88,-54 C -102,-36 -104,0 -96,22 C -90,40 -70,42 -66,26 C -62,10 -68,-10 -70,-26 L -58,-24 L -34,-44 Z" style="fill:var(--dbase)"/>
+      <path d="M -25,-60 C -40,-74 -72,-72 -88,-54 C -102,-36 -104,0 -96,22 C -90,40 -70,42 -66,26 C -62,10 -68,-10 -70,-26" fill="none" class="ln" stroke-width="3.4"/>
+      <path d="M -86,-34 C -92,-16 -92,4 -86,18" fill="none" style="stroke:var(--dfur)" stroke-width="2.6" stroke-linecap="round"/>`},
+    gap:{html:`<path class="tai-ngoai" d="M -70,-26 C -84,-52 -86,-74 -80,-84 C -70,-92 -46,-80 -25,-60 L -34,-44 L -58,-24 Z" style="fill:var(--dbase)"/>
+      <path d="M -70,-26 C -84,-52 -86,-74 -80,-84 C -70,-92 -46,-80 -25,-60" fill="none" class="ln" stroke-width="3.4"/>
+      <path d="M -68,-42 C -74,-56 -74,-66 -71,-72 C -62,-68 -52,-62 -44,-56 Z" style="fill:var(--dear)"/>
+      <path class="tai-ngoai ln" d="M -80,-84 C -74,-92 -58,-90 -50,-76 C -56,-66 -66,-60 -74,-58 C -79,-66 -82,-76 -80,-84 Z" style="fill:var(--dbase)" stroke-width="3"/>`}}};
+function earSetup(p,side){
+  const el=document.querySelector(`.pet-${p} .ear${side}`),d=el.dataset,m=side==='R'?-1:1;
+  if(!d.o){d.o=el.innerHTML;d.px0=d.px;d.py0=d.py;}
+  const k2=BE.kTai,s=BE.tai/100,sty=(TAI[p]||{})[k2];
+  let html=d.o,px=+d.px0,py=+d.py0,ax,ay,wf=0,r0=0,kk=1,front=p==='dog';
+  if(p==='cat'&&!sty){ax=side==='L'?-19:22;ay=side==='L'?-40:-36;wf=.35;if(k2==='cup'){r0=-55*m;kk=.7;}}
+  else{const A=(sty&&sty.A)||[-70,-26],B=(sty&&sty.B)||[-25,-60];
+    if(sty)html=m<0?mir(sty.html):sty.html;
+    const a0=m*A[0],b0=m*B[0];px=(a0+b0)/2;py=(A[1]+B[1])/2;ax=-(B[1]-A[1]);ay=b0-a0;if(ax*px+ay*py<0){ax=-ax;ay=-ay;}
+    front=true;kk=(sty&&sty.k)||1;}
+  if(el.innerHTML!==html)el.innerHTML=html;
+  const th=Math.atan2(ay,ax)*180/Math.PI-90;
+  d.px=F1(px);d.py=F1(py);d.r0=r0;d.k=kk;
+  d.sc=s===1?'':` translate(${F1(px)} ${F1(py)}) rotate(${F1(th)}) scale(${(1+(s-1)*wf).toFixed(3)} ${s.toFixed(3)}) rotate(${F1(-th)}) translate(${F1(-px)} ${F1(-py)})`;
+  if(p==='cat'){const g=el.parentNode;g.insertBefore(el,front?g.querySelector('.ma'):g.querySelector('.headCatD'));}
+}
+const earTf=(el,a)=>{const d=el.dataset;return `rotate(${F1(a*(+d.k||1)+(+d.r0||0))} ${d.px} ${d.py})`+(d.sc||'');};
+// kiểu mắt: đổi kích cỡ con ngươi, đốm sáng; lưu cỡ gốc lần đầu để trả lại
+const MAT={cat:{dau:{pup:{rx:8,ry:10,co:'0'},hl:{rx:2.6,ry:3.4,dx:3,dy:-4},hl2:{r:1.2},trong:'none'},lap:{pup:{rx:8.5,ry:15},hl:{rx:6,ry:8.4},hl2:{r:3.4}}},
+  dog:{dau:{pup:{rx:6,ry:7},hl:{r:2.2,dx:2,dy:-2.6},hl2:{r:.9}},lap:{pup:{rx:10,ry:11.6},hl:{r:4.4,dx:3.2,dy:-4.2},hl2:{r:2.4}}}};
+function eyeSetup(p){
+  const sty=MAT[p][BE.kMat]||{};
+  for(const el of document.querySelectorAll(`.pet-${p} .eye .pup,.pet-${p} .eye .hl,.pet-${p} .eye .hl2,.pet-${p} .eye .trong`)){
+    const c=el.classList.contains('pup')?'pup':el.classList.contains('hl2')?'hl2':el.classList.contains('hl')?'hl':'trong',d=el.dataset;
+    if(c==='trong'){el.style.display=sty.trong||'';continue;}
+    if(!d.o)d.o=JSON.stringify({rx:el.getAttribute('rx'),ry:el.getAttribute('ry'),r:el.getAttribute('r'),dx:d.dx,dy:d.dy,drx:d.rx});
+    const o=JSON.parse(d.o),v=Object.assign({},o,sty[c]||{});
+    for(const a of ['rx','ry','r'])if(v[a]!=null)el.setAttribute(a,v[a]);
+    if(v.dx!=null){d.dx=v.dx;d.dy=v.dy;}
+    if(c==='pup'){if(o.drx!=null)d.rx=(sty.pup&&sty.pup.rx)||o.drx;d.co=(sty.pup&&sty.pup.co)||'1';}
+  }
+  // mắt nhắm, mắt cười phóng cùng cỡ mắt mở
+  const eyes=[...document.querySelectorAll(`.pet-${p} .eye`)];
+  for(const g of ['.eyeC','.eyeH'])document.querySelectorAll(`.pet-${p} ${g} path`).forEach((el,i)=>{const e=eyes[i].dataset;
+    el.setAttribute('transform',MS===1?'':`translate(${e.cx} ${e.cy}) scale(${MS}) translate(${-e.cx} ${-e.cy})`);});
+}
+function applyBe(b){
+  const tenCu=BE.ten;BE=Object.assign({},BE,b||{});
+  BW=BE.than/100;MS=BE.mat/100;
+  const hs=BE.dau/100;HEAD_TF=hs===1?'':` translate(0 52) scale(${hs}) translate(0 -52)`;
+  for(const p of ['cat','dog']){earSetup(p,'L');earSetup(p,'R');eyeSetup(p);}
+  document.querySelectorAll('.ma').forEach(el=>{if(!el.dataset.o)el.dataset.o=el.getAttribute('opacity');el.setAttribute('opacity',(+el.dataset.o*BE.ma/100).toFixed(3));});
+  document.querySelectorAll('.rau').forEach(el=>{const w=BE.rau/100,x=el.dataset.x,y=el.dataset.y;
+    el.setAttribute('transform',w===1?'':`translate(${x} ${y}) scale(${w} ${(1+(w-1)*.4).toFixed(3)}) translate(${-x} ${-y})`);});
+  st.dataset.hoa=BE.hoa||'';st.toggleAttribute('data-dem',!!BE.dem);st.toggleAttribute('data-coc',!!BE.coc);
+  buildKb(BE.phim||'75');kb.classList.toggle('rgb',!!BE.rgb);fit();
+  if(BE.ten&&BE.ten!==tenCu&&beReady)setTimeout(()=>bubble('Mình là '+BE.ten+' nè!'),300);
+}
+let beReady=false;
+function rotNuoc(){cocAt=performance.now();}
+// giờ đi ngủ: quá giờ thì bé ngáp, nhắc tắt máy, buồn ngủ hơn (mỗi 30 phút nhắc một lần)
+let nguNhac=-1e9;
+function xemGio(){
+  const h=new Date().getHours(),hh=h<6?h+24:h;khuya=!!BE.gio&&hh>=BE.gio;
+  if(!khuya||picking||asleep)return;const t=performance.now();if(t-nguNhac<30*60000)return;nguNhac=t;
+  startBeh('yawn');setTimeout(()=>bubble(goi('Khuya rồi. Lưu bài rồi tắt máy đi ngủ thôi!'),true),1600);
+}
+setInterval(xemGio,30000);
+// trang tải và Xưởng của bé gửi hồ sơ bé vào khung xem thử
+addEventListener('message',e=>{
+  if(e.origin!==location.origin)return;const m=e.data;if(!m||m.loai!=='be')return;
+  if(m.colors&&window.meoApplyColors)meoApplyColors(m.colors);
+  if(m.be)applyBe(m.be);
+  if(m.acc){accessory=m.acc;applyAcc();}
+  if(m.pet&&m.pet!==pet)bindPet(m.pet,true);
+  if(m.lam==='sleep'){last=-1e9;sleep();}else if(m.lam==='wake')wake();else if(m.lam==='go'){const b=$('bAuto');if(b)b.click();}else if(m.lam==='coc')rotNuoc();else if(m.lam)startBeh(m.lam);
+});
+
 /* ---------- vòng hoạt ảnh ---------- */
 const headT=$('headT'),mouse=$('mouse'),catG=$('cat'),armsG=$('arms'),ballG=$('ball'),ballR=$('ballR');
 const armEl={L:$('armL'),R:$('armR')},reach={L:{over:0,dir:0},R:{over:0,dir:0}};
@@ -1087,7 +1301,7 @@ function setMouth(o,Lt,sw,t){
 }
 function frame(t){
   const dt=clamp((t-prev)/16.7,0,3);prev=t;if(picking)last=t;
-  if(IDLE>0&&!asleep&&!petting&&!beh&&t-last>IDLE)sleep();
+  if(IDLE>0&&!asleep&&!petting&&!beh&&t-last>IDLE*tinh().ngu*(khuya?.4:1))sleep();
   if(!beh&&!asleep&&!petting&&t-last>nextIdle&&t-behEnd>7000&&(IDLE===0||t-last<IDLE-5000)){
     startBeh(pickIdle());}
   const s=t*.001,rate=typingRate(),frenzy=t<frenzyUntil;
@@ -1171,7 +1385,7 @@ function frame(t){
   if(t<laughUntil){tDy+=Math.sin(t/55)*3;mOpen=Math.max(mOpen,.55);}
   if(t<shockUntil){near=1;earB-=12;mOpen=Math.max(mOpen,.3);lidT=1;}
   if(t<lookUntil&&lookPt)focusLook=lookPt;
-  const dream=!asleep&&!beh&&t-last>DREAM,typing=t-lastKey<2500;
+  const dream=!asleep&&!beh&&t-last>DREAM&&!tinh().bam,typing=t-lastKey<2500;
   for(const [c,at] of held){const mod=/^(Shift|Control|Alt|Meta)/.test(c);if(t-at>(mod?8000:2500))press(c,false);}
 
   // thở hổn hển (cún) khi gõ nhanh hoặc vui quá
@@ -1186,14 +1400,16 @@ function frame(t){
   if(pet==='cat'){
     const flick=t<flickUntil,amp=asleep?.08:flick?.55:typing?.28:.2,spd=asleep?.7:flick?6:typing?2.6:1.5;
     wagPh+=dt*16.7/1000*spd*Math.PI*2*.5;
-    const sp=spine(316,366,150,14,u=>-.08-1.55*u+Math.sin(wagPh-u*2.6)*amp*(.25+u));
-    E.tail.setAttribute('d',pathFrom(tube(sp,u=>10.5-3.5*u),0,0));
+    const [dl,cu,bo]=DUOI.cat[BE.kDuoi]||DUOI.cat[''];
+    const sp=spine(245+71*BW,366,150*dl*BE.duoi/100,14,u=>-.08-1.55*cu*u+Math.sin(wagPh-u*2.6)*amp*(.25+u));
+    E.tail.setAttribute('d',pathFrom(tube(sp,u=>(10.5-3.5*u)*(bo?1.25:1)),bo?(p,i)=>i%2?0:bo:0,5));
   }else{
     const freq=asleep?.4:frenzy?6.5:1.1+Math.min(rate,10)*.5,amp=asleep?.03:frenzy?.32:.1+Math.min(rate,8)*.025;
     wagPh+=dt*16.7/1000*freq*Math.PI*2;
     const wv=Math.sin(wagPh)*amp;
-    const sp=spine(304,348,152,14,u=>-.5-2.9*u+wv*(.6+.8*u)+Math.sin(wagPh-u*2)*amp*.3*u);
-    E.tail.setAttribute('d',pathFrom(tube(sp,u=>12+17*Math.sin(Math.PI*u*.92)),(p,i)=>p.u<.12||i%3?0:8,13));
+    const [dl,cu,bo]=DUOI.dog[BE.kDuoi]||DUOI.dog[''];
+    const sp=spine(245+59*BW,348,152*dl*BE.duoi/100,14,u=>-.5-2.9*cu*u+wv*(.6+.8*u)+Math.sin(wagPh-u*2)*amp*.3*u);
+    E.tail.setAttribute('d',pathFrom(tube(sp,u=>12+17*Math.sin(Math.PI*u*.92)),(p,i)=>p.u<.12||i%3?0:bo,13));
     let fur='';for(const u of [.45,.75]){const i=Math.round(u*14),p=sp[i],nx=-Math.sin(p.a),ny=Math.cos(p.a),w=(12+17*Math.sin(Math.PI*u*.92))*.35;
       const x0=p.x+nx*w,y0=p.y+ny*w;fur+=`M${F1(x0)},${F1(y0)} q${F1(Math.cos(p.a)*8+nx*4)},${F1(Math.sin(p.a)*8+ny*4)} ${F1(Math.cos(p.a)*16)},${F1(Math.sin(p.a)*16)} `;}
     E.tailFur.setAttribute('d',fur);
@@ -1201,7 +1417,7 @@ function frame(t){
   }
   if(pose&&t>pose.until)pose=null;
   const br=1+Math.sin(s*(asleep?1.4:2.2))*(asleep?.018:.01)+pant*Math.sin(s*15)*.012+bodyK;
-  E.breath.setAttribute('transform',`translate(245 385) scale(1 ${br.toFixed(4)}) translate(-245 -385)`);
+  E.breath.setAttribute('transform',`translate(245 385) scale(${BW} ${br.toFixed(4)}) translate(-245 -385)`);
 
   M.ox*=Math.pow(.88,dt);M.oy*=Math.pow(.88,dt);
   const mx=M.x+M.ox,my=M.y+M.oy+click;
@@ -1223,7 +1439,7 @@ function frame(t){
   // hai chân trước
   for(const sd of ['L','R']){
     const p=P[sd],kd=pose&&pose.kind;let tg,r2;
-    if(p.down){tg=p.key;r2=.55;}
+    if(p.down){tg=p.key;r2=Math.min(.9,.55*tinh().go);}
     else if(kd==='stretch'){tg=fromCat(sd==='L'?{x:100,y:318}:{x:390,y:318});r2=.08;}
     else if(kd==='thumb'&&sd==='R'){tg=fromCat({x:318,y:206});r2=.3;}
     else if(kd==='facepalm'&&sd==='R'){tg=fromCat({x:226,y:150});r2=.28;}
@@ -1248,20 +1464,18 @@ function frame(t){
   if(t<qUntil){tRot+=20;tDx-=6;earB+=0;}
   if(asleep){tRot=-3;tDy=pet==='dog'?34:10;}
   spring(hRot,tRot,.09,.74,dt);spring(hDx,tDx,.09,.74,dt);spring(hDy,tDy,.08,.76,dt);
-  tilt+=((asleep?0:clamp((lk.x-HEAD0.x)/22,-10,10))-tilt)*ease(quick?.28:.1,dt);
+  tilt+=((asleep?0:clamp((lk.x-HEAD0.x)/(tinh().bam?15:22),-10,10))-tilt)*ease(quick?.28:.1,dt);
   hx+=((asleep?0:clamp((lk.x-HEAD0.x)/34,-7,7))-hx)*ease(quick?.28:.1,dt);
   // chia nhỏ bước: khung hình dài (máy giật) không làm lò xo gật đầu bung, đầu bay mất
   for(let i=0,n=Math.ceil(dt);i<n;i++){const h=dt/n;nodV=nodV*Math.pow(.62,h)-nod*.3*h;nod+=nodV*h;}
   const rot=-6+tilt+bow*3-lift*9+hRot.x;
-  headT.setAttribute('transform',`translate(${(245+hx+hDx.x).toFixed(2)} ${(148+nod+bow*9-lift*7+hDy.x).toFixed(2)}) rotate(${rot.toFixed(2)})`);
+  headT.setAttribute('transform',`translate(${(245+hx+hDx.x).toFixed(2)} ${(148+nod+bow*9-lift*7+hDy.x).toFixed(2)}) rotate(${rot.toFixed(2)})`+HEAD_TF);
   // tai: lắc theo quán tính của đầu, thỉnh thoảng giật một bên
   const av=(rot-prevRot)/(dt||1);prevRot=rot;
   if(t>nextTwitch&&!asleep){nextTwitch=t+rnd(3500,8000);(Math.random()<.5?eL:eR).v+=pet==='cat'?7:4;}
   const earT=clamp(-av*5,-14,14)+earB+(asleep?8:0)+(t<qUntil?6:0);
   spring(eL,earT,.16,.7,dt);spring(eR,earT+(t<qUntil?-14:0),.16,.7,dt);
-  const ep=el=>[+el.dataset.px,+el.dataset.py];
-  {const [px,py]=ep(E.earL);E.earL.setAttribute('transform',`rotate(${F1(-eL.x)} ${px} ${py})`);}
-  {const [px,py]=ep(E.earR);E.earR.setAttribute('transform',`rotate(${F1(eR.x)} ${px} ${py})`);}
+  E.earL.setAttribute('transform',earTf(E.earL,-eL.x));E.earR.setAttribute('transform',earTf(E.earR,eR.x));
 
   // miệng và lưỡi
   spring(mo,mOpen,.35,.55,dt);
@@ -1276,21 +1490,28 @@ function frame(t){
   lid+=(lidT-lid)*ease(.4,dt);
   if(eyeMode!=='H'&&lid<.2)eyeMode='C';
   E.eyeO.style.display=eyeMode==='O'?'':'none';E.eyeC.style.display=eyeMode==='C'?'':'none';E.eyeH.style.display=eyeMode==='H'?'':'none';
-  if(eyeMode==='O')for(const el of E.eyes){const cx=+el.dataset.cx,cy=+el.dataset.cy,sy=clamp(lid,.2,1);el.setAttribute('transform',`translate(0 ${F1(cy*(1-sy))}) scale(1 ${sy.toFixed(3)})`);}
+  if(eyeMode==='O')for(const el of E.eyes){const cx=+el.dataset.cx,cy=+el.dataset.cy,sy=clamp(lid,.2,1);el.setAttribute('transform',`translate(${cx} ${cy}) scale(${MS} ${(MS*sy).toFixed(3)}) translate(${-cx} ${-cy})`);}
   const HEAD={x:HEAD0.x+shX,y:HEAD0.y+shY},dx=lk.x-HEAD.x,dy=lk.y-HEAD.y,d=Math.hypot(dx,dy)||1,ea=ease(.25,dt);
   ex+=(dx/d*Math.min(7.5,d*.06)-ex)*ea;ey+=(dy/d*Math.min(5.5,d*.05)-ey)*ea;
   const big=dream?0:near,f=pet==='cat'?.42:.6;
   E.pups.forEach((el,i)=>{const cx=+el.dataset.cx+ex*f,cy=+el.dataset.cy+ey*f;el.setAttribute('cx',F1(cx));el.setAttribute('cy',F1(cy));
-    if(pet==='cat')el.setAttribute('rx',F1(+el.dataset.rx*(.75+big*.55)));});
+    if(pet==='cat'&&el.dataset.co!=='0')el.setAttribute('rx',F1(+el.dataset.rx*(.75+big*.55)));});
+  if(BE.coc){const lv=clamp(1-(t-cocAt)/COC_MS,0,1),y=F1(22-44*lv);if(nuocEl.getAttribute('y')!==y){nuocEl.setAttribute('y',y);nuocMat.setAttribute('y',y);nuocMat.style.display=lv>.02?'':'none';}}
   E.hls.forEach(el=>{const pu=el.parentNode.querySelector('.pup');el.setAttribute('cx',F1(+pu.getAttribute('cx')+ +el.dataset.dx));el.setAttribute('cy',F1(+pu.getAttribute('cy')+ +el.dataset.dy));});
   requestAnimationFrame(frame);
 }
+const BE_URL=(()=>{try{const q=new URLSearchParams(location.search),d=window.meoDecode&&meoDecode(q.get('be'));if(d)d.be.ten=(q.get('ten')||'').slice(0,20);return d;}catch(e){return null;}})();
+if(BE_URL){if(window.meoApplyColors)meoApplyColors(Object.assign(meoLoadColors(),BE_URL.colors));applyBe(BE_URL.be);accessory=BE_URL.acc;applyAcc();}
+else applyBe(window.meoLoadBe?meoLoadBe():{});
+beReady=true;
 // người dùng cũ (đã có màu, vị trí, cỡ... từ bản trước) giữ mèo, không bị hỏi; người cài mới thì được chọn, cún hiện trước
 {const saved=store.get('pet',null);
  let old=false;try{old=Object.keys(localStorage).some(k2=>k2.startsWith('meo-'));}catch(e){}
  if(saved==='cat'||saved==='dog')bindPet(saved);
  else if(old)bindPet('cat');
  else{bindPet('dog',true);if(!document.documentElement.classList.contains('nhung'))openPicker();}}
+if(BE_URL&&BE_URL.pet!==pet)bindPet(BE_URL.pet,true);
+if(BE.ten)setTimeout(()=>{if(!picking)bubble('Mình là '+BE.ten+' nè!');},2500);
 Object.assign(P.L,{x:M.x,y:M.y-8});Object.assign(P.R,fromCat(REST.R));
 requestAnimationFrame(frame);
 }
