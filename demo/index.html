@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pet ở góc</title>
 <script src="colors.js"></script>
+<script>if(/[?&]nhung=/.test(location.search))document.documentElement.classList.add('nhung');</script>
 <!-- Tệp này được ráp tự động từ thiet-ke/hai-be.html bằng: node thiet-ke/build-app.mjs thiet-ke/hai-be.html src/index.html. Sửa hình, hành vi ở hai-be.html rồi ráp lại, đừng sửa tay ở đây. -->
 <style>
 :root{
@@ -114,6 +115,10 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline
 /* trong app: nền trong suốt, không có thanh nút demo */
 .web body{background:var(--san)}
 html:not(.web) #demoBar{display:none}
+/* nhúng trong trang tải (demo/?nhung=1): giấu thanh nút, gợi ý và hộp chọn bé ngay từ lúc vẽ đầu tiên, trang có nút riêng */
+.nhung,.nhung body{background:transparent!important}
+.nhung #hint,.nhung #chonBe{display:none!important}
+.nhung #demoBar{visibility:hidden!important;position:fixed!important;height:1px!important;padding:0!important;overflow:hidden!important}
 /* bong bóng dài cho lời nhắc nghỉ */
 .bubble.long{white-space:normal;width:250px;font-size:18px;line-height:1.3;animation-duration:4.6s;animation-name:bubLong}
 @keyframes bubLong{0%{opacity:0;transform:translate(-10%,-100%) scale(.5)}6%{opacity:1;transform:translate(-10%,-100%) scale(1.06)}10%{transform:translate(-10%,-100%) scale(1)}90%{opacity:1;transform:translate(-10%,-104%)}100%{opacity:0;transform:translate(-10%,-112%)}}
@@ -1276,7 +1281,7 @@ function frame(t){
  let old=false;try{old=Object.keys(localStorage).some(k2=>k2.startsWith('meo-'));}catch(e){}
  if(saved==='cat'||saved==='dog')bindPet(saved);
  else if(old)bindPet('cat');
- else{bindPet('dog',true);openPicker();}}
+ else{bindPet('dog',true);if(!document.documentElement.classList.contains('nhung'))openPicker();}}
 Object.assign(P.L,{x:M.x,y:M.y-8});Object.assign(P.R,fromCat(REST.R));
 requestAnimationFrame(frame);
 }
