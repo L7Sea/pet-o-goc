@@ -196,7 +196,7 @@ section.lien{padding-top:0}
 
 /* ===== HAI BÉ: mèo một nửa, cún một nửa ===== */
 .hai-be{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.be{position:relative;display:flex;flex-direction:column;gap:24px;padding:28px;border:var(--net) solid var(--vien);border-radius:var(--r3);
+.be{position:relative;display:flex;flex-direction:column;gap:16px;padding:24px;border:var(--net) solid var(--vien);border-radius:var(--r3);
   box-shadow:0 8px 0 var(--vien),12px 18px 0 var(--be-lop),12px 18px 0 var(--net) var(--vien)}
 .be-meo{background:var(--meo-nen);--be-chu:var(--meo-chu);--be-nhan:var(--meo-nhan);--be-nhan-chu:var(--meo-nhan-chu);--be-lop:var(--meo-nhan)}
 .be-cun{background:var(--cun-nen);--be-chu:var(--cun-chu);--be-nhan:var(--cun-nhan);--be-nhan-chu:var(--cun-nhan-chu);--be-lop:var(--cun-nhan)}
@@ -204,24 +204,11 @@ section.lien{padding-top:0}
 .be-dau .loai{align-self:flex-start;padding:4px 12px;border-radius:var(--tron);background:var(--be-nhan);color:var(--be-nhan-chu);border:var(--net) solid var(--vien);font:700 var(--c1)/1.4 var(--than)}
 .be-dau h3{font-size:var(--c5);color:var(--chu)}
 .be-dau p{font-size:var(--c3);color:var(--be-chu);max-width:36ch}
-.dang{position:relative;margin-inline:auto;width:min(100%,380px)}
+.dang{position:relative;margin-inline:auto;width:min(100%,240px)}
 .dang img{width:100%;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 12px 0 var(--bong));transition:opacity .18s ease-out,transform .18s ease-out}
 .dang img.doi{opacity:0;transform:scale(.97)}
-.chu-thich{position:absolute;padding:4px 10px;border-radius:var(--tron);background:var(--the);color:var(--chu);border:2px solid var(--vien);font:600 var(--c1)/1.3 var(--than);white-space:nowrap;box-shadow:0 3px 0 var(--vien)}
-.be-meo .ct-1{left:-6%;top:6%}.be-meo .ct-2{right:-8%;top:48%}.be-meo .ct-3{left:-8%;top:62%}
-.be-cun .ct-1{right:-6%;top:4%}.be-cun .ct-2{left:-8%;top:40%}.be-cun .ct-3{right:-8%;top:56%}
 .muc-be{display:flex;flex-direction:column;gap:12px}
 .muc-be h4{margin:0;font:700 var(--c2)/1.3 var(--than);color:var(--be-chu)}
-.mau{display:flex;flex-wrap:wrap;gap:8px}
-.o-mau{position:relative;width:48px;height:48px;border-radius:var(--tron);border:var(--net) solid var(--vien);background:var(--the);padding:0;cursor:pointer;transition:transform .15s ease-out}
-.o-mau img{width:100%;height:100%;border-radius:inherit;object-fit:cover;object-position:50% 8%;transform:scale(1.9) translateY(14%);clip-path:circle(50%)}
-.o-mau:hover{transform:translateY(-2px)}
-.o-mau[aria-pressed="true"]{box-shadow:0 0 0 3px var(--the),0 0 0 6px var(--vien)}
-.o-mau[aria-pressed="true"]::after{content:"✓";position:absolute;right:-6px;bottom:-6px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:var(--nhan);color:var(--nhan-chu);font:800 12px/1 var(--than)}
-.o-phim{display:grid;place-items:center}
-.o-phim span{width:30px;height:16px;border-radius:4px;border:2px solid var(--vien)}
-.phim-0{background:var(--phim-0)}.phim-1{background:var(--phim-1)}.phim-2{background:var(--phim-2)}.phim-3{background:var(--phim-3)}.phim-4{background:var(--phim-4)}.phim-5{background:var(--phim-5)}
-.ten-mau{font-size:var(--c1);color:var(--chu-phu)}
 .viec-rieng{display:flex;flex-wrap:wrap;gap:8px}
 .viec-rieng li{padding:4px 12px;border-radius:var(--tron);background:var(--the);color:var(--chu);border:2px solid var(--vien);font-weight:600;font-size:var(--c1)}
 .be .nut{align-self:flex-start;margin-top:auto}
@@ -249,7 +236,6 @@ section.lien{padding-top:0}
 .x-hang{display:flex;flex-direction:column;gap:8px}
 .x-hang h3{font:700 var(--c2)/1.3 var(--than)}
 .x-dau{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.x-ba{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:16px 32px}
 .x-chips{display:flex;flex-wrap:wrap;gap:8px}
 .x-chips button{min-height:44px;padding:0 16px;border-radius:var(--tron);border:2px solid var(--vien);background:var(--the);color:var(--chu);font:600 var(--c1)/1 var(--than);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease-out}
 .x-chips button:hover{transform:translateY(-2px)}
@@ -260,9 +246,10 @@ section.lien{padding-top:0}
 .x-tron input{width:100%;min-height:44px;margin:0;accent-color:var(--cam)}
 .x-tron output{font-size:var(--c1);color:var(--chu-phu);font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
 .x-ghi{font-size:var(--c1);color:var(--chu-phu);max-width:60ch}
-.x-them{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.x-them li{padding:4px 12px;border-radius:var(--tron);border:2px dashed var(--vien);font-weight:600;font-size:var(--c1);color:var(--chu-phu)}
-@media (max-width:860px){.xuong{grid-template-columns:1fr}.x-xem{position:static}.x-ba{grid-template-columns:1fr}}
+@media (max-width:860px){.xuong{grid-template-columns:1fr}.x-xem{position:static}}
+
+.cai-tai{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.cai-tai .thong-tin{font-size:var(--c1);color:var(--chu-phu)}
 
 /* bé biết làm gì */
 .viec{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -336,13 +323,6 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
 .len-dau.hien{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease-out,transform .2s ease-out}
 
 /* kết */
-.ket{background:var(--nang);color:var(--nang-chu);border-bottom:var(--net) solid var(--vien)}
-.ket .khung{display:grid;grid-template-columns:auto auto 1fr;gap:16px 32px;align-items:center}
-.ket img{width:180px}
-.ket .loi{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
-.ket h2{font-size:var(--c5)}
-.ket p{font-size:var(--c3);max-width:48ch}
-.ket .thong-tin{font-size:var(--c1)}
 .chan{padding-block:40px;color:var(--chu-phu);font-size:var(--c1)}
 .chan .khung{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
 .chan .khung > div{display:flex;flex-direction:column;gap:8px}
@@ -361,8 +341,6 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
 .js .so-le.xong > *{transition-delay:0s!important}
 
 @media (max-width:1100px){
-  .chu-thich{position:static;display:inline-block;margin:4px 4px 0 0;box-shadow:none}
-  .dang .ghi{display:flex;flex-wrap:wrap;justify-content:center}
 }
 @media (max-width:980px){
   .mo-dau .khung{grid-template-columns:1fr;gap:32px}
@@ -370,8 +348,6 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
   .hai-be,.chia-se .khung{grid-template-columns:1fr}
   .phu-kien{grid-template-columns:repeat(3,1fr)}
   .viec,.buoc{grid-template-columns:1fr 1fr}
-  .ket .khung{grid-template-columns:auto 1fr}
-  .ket .khung > img:nth-child(2){display:none}
   .chan .khung{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -383,7 +359,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
   .mo-dau .khung{padding-block:24px 40px}
   .san{order:-1}
   .mo-dau h1{font-size:var(--c5)}
-  .tieu-muc h2,.ket h2,.chia-se h2,.be-dau h3{font-size:var(--c4)}
+  .tieu-muc h2,.chia-se h2,.be-dau h3{font-size:var(--c4)}
   section{padding-block:56px}
   .dai{padding-block:56px}
   .may{padding:6px}
@@ -395,8 +371,6 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
   .be{padding:20px}
   .viec,.buoc{grid-template-columns:1fr}
   .phu-kien{grid-template-columns:repeat(2,1fr)}
-  .ket .khung{grid-template-columns:1fr}
-  .ket img{width:140px}
   .o-link .hang{flex-direction:column}
   .len-dau{display:grid}
   dialog{margin:auto auto 0;max-width:100%;border-radius:var(--r3) var(--r3) 0 0;border-bottom:0}
@@ -500,7 +474,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
   <div class="khung">
     <div class="tieu-muc hien-dan">
       <h2 id="hai-be-td">Hai bé, hai dáng, hai tính</h2>
-      <p>Mèo điệu và lặng lẽ, cún lúc nào cũng vui. Mỗi bé có hình, màu và trò riêng. Chọn bé nào cũng được, đổi lúc nào cũng được, nặn lại theo ý mình trong Xưởng.</p>
+      <p>Mèo điệu và lặng lẽ, cún lúc nào cũng vui. Đổi bé lúc nào cũng được.</p>
     </div>
     <div class="hai-be hien-dan">
       <article class="be be-meo" aria-labelledby="be-meo">
@@ -511,23 +485,6 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
         </div>
         <div class="dang">
           <img id="anh-meo" src="anh/tamthe-none.webp" alt="Mèo tam thể ngồi gõ bàn phím" width="320" height="320" loading="lazy">
-          <div class="ghi">
-            <span class="chu-thich ct-1">Tai nhọn, mắt to tròn</span>
-            <span class="chu-thich ct-2">Đuôi dài, cong vút</span>
-            <span class="chu-thich ct-3">Thân thon, ngồi thẳng</span>
-          </div>
-        </div>
-        <div class="muc-be">
-          <h4>Màu lông <span class="ten-mau" id="ten-meo" aria-live="polite">· Tam thể</span></h4>
-          <div class="mau" role="group" aria-label="Chọn màu lông mèo">
-            <button class="o-mau" type="button" data-long="0" data-phim="0" data-anh="tamthe-none" aria-pressed="true" aria-label="Tam thể"><img src="anh/tamthe-none.webp" alt="" loading="lazy"></button>
-            <button class="o-mau" type="button" data-long="1" data-phim="4" data-anh="muopcam-none" aria-pressed="false" aria-label="Mướp cam"><img src="anh/muopcam-none.webp" alt="" loading="lazy"></button>
-            <button class="o-mau" type="button" data-long="2" data-phim="2" data-anh="meomun-none" aria-pressed="false" aria-label="Mèo mun"><img src="anh/meomun-none.webp" alt="" loading="lazy"></button>
-            <button class="o-mau" type="button" data-long="3" data-phim="3" data-anh="xiem-none" aria-pressed="false" aria-label="Xiêm"><img src="anh/xiem-none.webp" alt="" loading="lazy"></button>
-            <button class="o-mau" type="button" data-long="4" data-phim="1" data-anh="meoxam-none" aria-pressed="false" aria-label="Mèo xám"><img src="anh/meoxam-none.webp" alt="" loading="lazy"></button>
-            <button class="o-mau" type="button" data-long="5" data-phim="5" data-anh="bosua-none" aria-pressed="false" aria-label="Bò sữa"><img src="anh/bosua-none.webp" alt="" loading="lazy"></button>
-            <button class="o-mau" type="button" data-long="7" data-phim="2" data-anh="kembo-none" aria-pressed="false" aria-label="Kem bơ"><img src="anh/kembo-none.webp" alt="" loading="lazy"></button>
-          </div>
         </div>
         <div class="muc-be">
           <h4>Trò riêng của mèo</h4>
@@ -544,22 +501,6 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
         </div>
         <div class="dang">
           <img id="anh-cun" src="anh/cun-none.webp" alt="Cún Samoyed trắng ngồi gõ bàn phím" width="320" height="320" loading="lazy">
-          <div class="ghi">
-            <span class="chu-thich ct-1">Tai dựng, má phính</span>
-            <span class="chu-thich ct-2">Bờm lông xù quanh cổ</span>
-            <span class="chu-thich ct-3">Đuôi bông cuộn</span>
-          </div>
-        </div>
-        <div class="muc-be">
-          <h4>Màu bàn phím <span class="ten-mau" id="ten-cun" aria-live="polite">· Kem cam</span></h4>
-          <div class="mau" role="group" aria-label="Chọn màu bàn phím của cún">
-            <button class="o-mau o-phim" type="button" data-phim="0" data-anh="cun-none" aria-pressed="true" aria-label="Kem cam"><span class="phim-0"></span></button>
-            <button class="o-mau o-phim" type="button" data-phim="1" data-anh="cun-phim1" aria-pressed="false" aria-label="Đen trắng"><span class="phim-1"></span></button>
-            <button class="o-mau o-phim" type="button" data-phim="2" data-anh="cun-phim2" aria-pressed="false" aria-label="Hồng sữa"><span class="phim-2"></span></button>
-            <button class="o-mau o-phim" type="button" data-phim="3" data-anh="cun-phim3" aria-pressed="false" aria-label="Bạc hà"><span class="phim-3"></span></button>
-            <button class="o-mau o-phim" type="button" data-phim="4" data-anh="cun-phim4" aria-pressed="false" aria-label="Xám xanh"><span class="phim-4"></span></button>
-            <button class="o-mau o-phim" type="button" data-phim="5" data-anh="cun-phim5" aria-pressed="false" aria-label="Gỗ"><span class="phim-5"></span></button>
-          </div>
         </div>
         <div class="muc-be">
           <h4>Trò riêng của cún</h4>
@@ -576,7 +517,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
     <div class="tieu-muc hien-dan">
       <span class="nhan">Mới ở bản 0.4</span>
       <h2 id="xuong-td">Xưởng của bé: nặn bé theo ý bạn</h2>
-      <p>Đổi lông, to nhỏ từng phần, kiểu tai, đuôi, mắt, hoa văn, đồ theo mùa. Bấm thử ngay đây, bé đổi liền.</p>
+      <p>Bấm thử ngay đây. Trong app còn hoa văn, kiểu tai, đuôi, mắt, đặt tên, tính nết, giờ ngủ, cốc nước, đệm và bàn phím RGB.</p>
     </div>
     <div class="xuong hien-dan">
       <div class="x-xem">
@@ -594,18 +535,9 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
           <button class="nut nut-chinh nut-nho" type="button" id="x-lac">🎲 Lắc ngẫu nhiên</button>
         </div>
         <div class="x-hang"><h3 id="x-long-td">Bộ lông</h3><div class="x-chips" id="x-long" role="group" aria-labelledby="x-long-td"></div></div>
-        <div class="x-hang"><h3 id="x-hoa-td">Hoa văn</h3><div class="x-chips" id="x-hoa" role="group" aria-labelledby="x-hoa-td"></div></div>
         <div class="x-hang"><h3>To nhỏ từng phần</h3><div class="x-tron" id="x-dang"></div></div>
-        <div class="x-hang x-ba">
-          <div><h3 id="x-tai-td">Tai</h3><div class="x-chips" id="x-tai" role="group" aria-labelledby="x-tai-td"></div></div>
-          <div><h3 id="x-duoi-td">Đuôi</h3><div class="x-chips" id="x-duoi" role="group" aria-labelledby="x-duoi-td"></div></div>
-          <div><h3 id="x-mat-td">Mắt</h3><div class="x-chips" id="x-mat" role="group" aria-labelledby="x-mat-td"></div></div>
-        </div>
         <div class="x-hang"><h3 id="x-acc-td">Đồ đeo, đồ theo mùa</h3><div class="x-chips" id="x-acc" role="group" aria-labelledby="x-acc-td"></div>
           <p class="x-ghi">Để "Theo mùa" thì Tết bé mặc áo dài, Trung thu treo đèn ông sao, tháng 12 đội mũ Noel, đầu năm quàng khăn.</p></div>
-        <ul class="x-them" aria-label="Trong app còn có">
-          <li>Đặt tên bé, bé gọi tên bạn khi nhắc</li><li>Hiếu động, lười hay bám người</li><li>Giờ đi ngủ</li><li>Cốc nước vơi dần</li><li>Đệm ngồi</li><li>Bàn phím 60%, đủ phím số, đèn RGB</li>
-        </ul>
       </div>
     </div>
   </div>
@@ -634,10 +566,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
       <ul class="goi-bi-mat">
         <li>Gõ <kbd>viet nam</kbd> rồi bấm cách</li>
         <li>Bấm <kbd>Enter</kbd> thật nhiều lần</li>
-        <li><kbd>Ctrl</kbd>+<kbd>C</kbd> rồi <kbd>Ctrl</kbd>+<kbd>V</kbd></li>
-        <li><kbd>Esc</kbd> năm lần liền</li>
       </ul>
-      <p class="bi-mat-cuoi">Phần còn lại tự tìm nhé. Gõ có dấu hay không dấu đều được, bé không lưu và không nhắc lại chữ bạn gõ.</p>
     </div>
   </div>
 </section>
@@ -652,6 +581,11 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
       <li><b>Bấm đúp để cài</b><p>Windows báo "Windows protected your PC" thì bấm <strong>More info</strong> rồi <strong>Run anyway</strong>. App chưa mua chữ ký số nên Windows chưa quen mặt.</p></li>
       <li><b>Chọn bé</b><p>Lần đầu mở, chọn mèo hay cún. Kéo bé tới chỗ bạn thích, chuột phải vào bé để đổi bé, đổi cỡ, mở Xưởng của bé.</p></li>
     </ol>
+    <div class="cai-tai hien-dan">
+      <a class="nut nut-chinh nut-lon" href="PetOGoc-Setup.exe" download data-tai>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Tải cho Windows</a>
+      <p class="thong-tin"><span data-phien-ban>Bản <b>0.4.0</b></span> · khoảng 1,6 MB · Windows 10 và 11, 64-bit</p>
+    </div>
   </div>
 </section>
 
@@ -665,19 +599,6 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
   </div>
 </section>
 
-<section class="ket" aria-labelledby="ket">
-  <div class="khung hien-dan">
-    <img src="anh/tamthe-santa.webp" alt="" loading="lazy" width="320" height="320">
-    <img src="anh/cun-santa.webp" alt="" loading="lazy" width="320" height="320">
-    <div class="loi">
-      <h2 id="ket">Bé chờ bạn ở góc màn hình</h2>
-      <p>Phím bấm và vị trí chuột chỉ dùng để cử động bé, không lưu lại, không gửi đi đâu. Có bản mới thì bé hỏi trước, bạn đồng ý mới cập nhật.</p>
-      <a class="nut nut-chinh nut-lon" href="PetOGoc-Setup.exe" download data-tai>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Tải cho Windows</a>
-      <p class="thong-tin"><span data-phien-ban>Bản <b>0.4.0</b></span> · khoảng 1,6 MB · Windows 10 và 11, 64-bit</p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer class="chan">
@@ -850,38 +771,6 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
   });
 
   // ===== Phần hai bé =====
-  const doiAnh = (img, src, alt) => {
-    if (img.getAttribute('src') === src) return;
-    if (dongYen) { img.src = src; img.alt = alt; return; }
-    img.classList.add('doi');
-    setTimeout(() => {
-      const xong = () => { img.classList.remove('doi'); img.onload = img.onerror = null; };
-      img.onload = img.onerror = xong;
-      img.src = src; img.alt = alt;
-      if (img.complete) xong();
-    }, 120);
-  };
-  const chonMau = (nhom, b, tenId) => {
-    nhom.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    $(tenId).textContent = '· ' + b.getAttribute('aria-label');
-  };
-  const mauMeo = [...document.querySelectorAll('.be-meo .o-mau')];
-  mauMeo.forEach(b => b.addEventListener('click', () => {
-    chonMau(mauMeo, b, 'ten-meo');
-    doiAnh($('anh-meo'), 'anh/' + b.dataset.anh + '.webp', 'Mèo ' + b.getAttribute('aria-label').toLowerCase() + ' ngồi gõ bàn phím');
-    if (!w || !w.MEO_CAT_PRESETS) return;
-    doiBe('cat');
-    const c = Object.assign({}, w.MEO_CAT_PRESETS[+b.dataset.long], w.MEO_KB_PRESETS[+b.dataset.phim]);
-    delete c.name; w.meoApplyColors(c);
-  }));
-  const mauCun = [...document.querySelectorAll('.be-cun .o-mau')];
-  mauCun.forEach(b => b.addEventListener('click', () => {
-    chonMau(mauCun, b, 'ten-cun');
-    doiAnh($('anh-cun'), 'anh/' + b.dataset.anh + '.webp', 'Cún Samoyed ngồi gõ bàn phím màu ' + b.getAttribute('aria-label').toLowerCase());
-    if (!w || !w.MEO_KB_PRESETS) return;
-    doiBe('dog');
-    const c = Object.assign({}, w.MEO_KB_PRESETS[+b.dataset.phim]); delete c.name; w.meoApplyColors(c);
-  }));
   document.querySelectorAll('[data-len]').forEach(b => b.addEventListener('click', () => {
     doiBe(b.dataset.len);
     document.querySelector('.mo-dau').scrollIntoView({ behavior: dongYen ? 'auto' : 'smooth' });
@@ -1002,7 +891,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
   const danhDauMuc = id => linkMuc.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + id)));
   const mucIO = new IntersectionObserver(ds => ds.forEach(x => { if (x.isIntersecting) danhDauMuc(x.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
   ['hai-be', 'xuong', 'biet-gi', 'cai-dat', 'chia-se'].forEach(id => mucIO.observe($(id)));
-  const cacMucKhac = [document.querySelector('.mo-dau'), ...document.querySelectorAll('section.ket')];
+  const cacMucKhac = [document.querySelector('.mo-dau')];
   const khacIO = new IntersectionObserver(ds => ds.forEach(x => { if (x.isIntersecting) danhDauMuc(''); }), { rootMargin: '-45% 0px -50% 0px' });
   cacMucKhac.forEach(s => khacIO.observe(s));
 
@@ -1033,10 +922,6 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
       chips('x-pet', [['cat', 'Mèo'], ['dog', 'Cún']], () => X.pet, v => { X.pet = v; ve(); });
       chips('x-long', boLong().map(p => [p.name, p.name, X.pet === 'dog' ? [p.dbase, p.dmark] : [p.base, p.p1]]), longHienTai, v => {
         const p = boLong().find(q => q.name === v); for (const k of MAU[X.pet]) X.colors[k] = p[k] || ''; if (X.pet === 'dog') { X.be.hoa = p.hoa || ''; ve(); } });
-      chips('x-hoa', [['', 'Không'], ['dom', 'Đốm'], ['soc', 'Sọc mướp'], ['mat', 'Mặt nạ'], ['tat', 'Đi tất'], ['yem', 'Yếm trắng']], () => X.be.hoa, v => { X.be.hoa = v; });
-      chips('x-tai', [['', 'Dựng'], ['cup', 'Cụp'], ['gap', 'Gập']], () => X.be.kTai, v => { X.be.kTai = v; });
-      chips('x-duoi', [['', 'Tự nhiên'], ['thang', 'Thẳng'], ['cut', 'Cụt'], ['cuon', 'Cuộn bông']], () => X.be.kDuoi, v => { X.be.kDuoi = v; });
-      chips('x-mat', [['', 'Tròn'], ['dau', 'Hạt đậu'], ['lap', 'Lấp lánh']], () => X.be.kMat, v => { X.be.kMat = v; });
       chips('x-acc', [['none', 'Không đeo'], ['aodai', 'Áo dài Tết'], ['denlong', 'Đèn ông sao'], ['santa', 'Mũ Noel'], ['scarf', 'Khăn quàng'], ['glasses', 'Kính tròn'], ['bow', 'Nơ hồng']], () => X.acc, v => { X.acc = v; });
       const tron = $('x-dang'); tron.textContent = '';
       for (const [k, ten] of [['dau', 'Đầu'], ['tai', 'Tai'], ['mat', 'Mắt'], ['than', 'Thân'], ['duoi', 'Đuôi']]) {
