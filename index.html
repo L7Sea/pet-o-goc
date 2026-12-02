@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pet ở góc — bé mèo, bé cún gõ phím cùng bạn</title>
-<meta name="description" content="Bé mèo hoặc bé cún ngồi góc màn hình Windows, gõ phím và cầm chuột theo bạn. Miễn phí, chạy offline, không thu thập gì.">
+<meta name="description" content="Bé mèo hoặc bé cún ngồi góc màn hình Windows, gõ phím và cầm chuột theo bạn. Tự nặn bé trong Xưởng của bé: lông, dáng, tên, tính nết, áo dài Tết. Miễn phí, chạy offline, không thu thập gì.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pet-o-goc.pages.dev/">
 <meta property="og:title" content="Pet ở góc — bé mèo, bé cún gõ phím cùng bạn">
@@ -18,6 +18,7 @@
 <link rel="icon" href="anh/icon.png">
 <link rel="apple-touch-icon" href="anh/icon-180.png">
 <script>document.documentElement.classList.add('js');</script>
+<script src="demo/colors.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Phông tải không chặn vẽ trang: hiện ngay bằng phông máy, phông đẹp thay vào khi tải xong -->
@@ -235,6 +236,34 @@ section.lien{padding-top:0}
 .the img{width:100%;aspect-ratio:1/1;object-fit:contain}
 .the b{font:700 var(--c1)/1.3 var(--than);text-align:center}
 
+/* xưởng của bé */
+.xuong{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start}
+.x-xem{position:sticky;top:calc(var(--cao-dau) + 16px);display:flex;flex-direction:column;gap:12px}
+.x-khung{position:relative;aspect-ratio:6/5;border:var(--net) solid var(--vien);border-radius:var(--r3);background:var(--hn-troi);box-shadow:0 8px 0 var(--vien);overflow:hidden}
+.x-khung iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color-scheme:light dark}
+.x-ma{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 16px;background:var(--the);border:var(--net) solid var(--vien);border-radius:var(--r2)}
+.x-nhan{font-weight:700;font-size:var(--c1)}
+.x-ma code{flex:1 1 220px;font:700 var(--c1)/1.4 Consolas,"Cascadia Mono",monospace;letter-spacing:.03em;word-break:break-all;color:var(--chu)}
+.x-bao{min-height:1.5em;font-size:var(--c1);color:var(--chu-phu)}
+.x-chinh{display:flex;flex-direction:column;gap:24px}
+.x-hang{display:flex;flex-direction:column;gap:8px}
+.x-hang h3{font:700 var(--c2)/1.3 var(--than)}
+.x-dau{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.x-ba{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:16px 32px}
+.x-chips{display:flex;flex-wrap:wrap;gap:8px}
+.x-chips button{min-height:44px;padding:0 16px;border-radius:var(--tron);border:2px solid var(--vien);background:var(--the);color:var(--chu);font:600 var(--c1)/1 var(--than);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease-out}
+.x-chips button:hover{transform:translateY(-2px)}
+.x-chips button[aria-pressed="true"]{background:var(--nhan);color:var(--nhan-chu)}
+.x-chips i{width:16px;height:16px;border-radius:50%;border:2px solid var(--vien);flex:none}
+.x-tron{display:grid;grid-template-columns:auto 1fr auto;gap:8px 16px;align-items:center;padding:12px 16px;background:var(--the);border:var(--net) solid var(--vien);border-radius:var(--r2)}
+.x-tron label{font-weight:600;font-size:var(--c1)}
+.x-tron input{width:100%;min-height:44px;margin:0;accent-color:var(--cam)}
+.x-tron output{font-size:var(--c1);color:var(--chu-phu);font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
+.x-ghi{font-size:var(--c1);color:var(--chu-phu);max-width:60ch}
+.x-them{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.x-them li{padding:4px 12px;border-radius:var(--tron);border:2px dashed var(--vien);font-weight:600;font-size:var(--c1);color:var(--chu-phu)}
+@media (max-width:860px){.xuong{grid-template-columns:1fr}.x-xem{position:static}.x-ba{grid-template-columns:1fr}}
+
 /* bé biết làm gì */
 .viec{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .o-viec{background:var(--the);border:var(--net) solid var(--vien);border-radius:var(--r2);padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 0 var(--vien)}
@@ -389,6 +418,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
     <a class="logo" href="#noi-dung"><img src="anh/icon.png" alt="" width="36" height="36">Pet ở góc</a>
     <nav class="muc" aria-label="Các phần của trang">
       <a href="#hai-be">Hai bé</a>
+      <a href="#xuong">Xưởng</a>
       <a href="#biet-gi">Bé làm gì</a>
       <a href="#cai-dat">Cài đặt</a>
       <a href="#chia-se">Chia sẻ</a>
@@ -413,7 +443,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Tải cho Windows</a>
         <a class="nut nut-phu" href="PetOGoc-Portable.exe" download data-tai>Bản chạy ngay, không cần cài</a>
       </div>
-      <p class="thong-tin"><span data-phien-ban>Bản <b>0.3.0</b></span> · khoảng 1,6 MB · chạy offline, không thu thập gì</p>
+      <p class="thong-tin"><span data-phien-ban>Bản <b>0.4.0</b></span> · khoảng 1,6 MB · chạy offline, không thu thập gì</p>
       <div class="chi-windows">
         <p><b>Đang xem trên điện thoại?</b> App chạy trên máy tính Windows. Gửi link sang máy tính để tải.</p>
         <button class="nut nut-chinh nut-nho" type="button" data-mo-chia-se>Gửi link sang máy tính</button>
@@ -470,7 +500,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
   <div class="khung">
     <div class="tieu-muc hien-dan">
       <h2 id="hai-be-td">Hai bé, hai dáng, hai tính</h2>
-      <p>Mèo điệu và lặng lẽ, cún lúc nào cũng vui. Mỗi bé có hình, màu và trò riêng. Chọn bé nào cũng được, đổi lúc nào cũng được.</p>
+      <p>Mèo điệu và lặng lẽ, cún lúc nào cũng vui. Mỗi bé có hình, màu và trò riêng. Chọn bé nào cũng được, đổi lúc nào cũng được, nặn lại theo ý mình trong Xưởng.</p>
     </div>
     <div class="hai-be hien-dan">
       <article class="be be-meo" aria-labelledby="be-meo">
@@ -509,8 +539,8 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
       <article class="be be-cun" aria-labelledby="be-cun">
         <div class="be-dau">
           <span class="loai">Bé cún</span>
-          <h3 id="be-cun">Cún Samoyed, lông trắng xù</h3>
-          <p>Má phúng phính, cười suốt, nghe gì cũng nghiêng đầu hỏi lại.</p>
+          <h3 id="be-cun">Cún, sáu bộ lông</h3>
+          <p>Samoyed, Shiba, Husky, Corgi, Poodle, cún mực. Má phúng phính, cười suốt, nghe gì cũng nghiêng đầu hỏi lại.</p>
         </div>
         <div class="dang">
           <img id="anh-cun" src="anh/cun-none.webp" alt="Cún Samoyed trắng ngồi gõ bàn phím" width="320" height="320" loading="lazy">
@@ -541,19 +571,42 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
   </div>
 </section>
 
-<section class="lien" aria-labelledby="phu-kien-td">
+<section id="xuong" aria-labelledby="xuong-td">
   <div class="khung">
     <div class="tieu-muc hien-dan">
-      <h2 id="phu-kien-td">Đồ đội đầu, hai bé dùng chung</h2>
-      <p>Tháng 12 tự đội mũ Noel, tháng 1 và 2 tự quàng khăn. Muốn đeo gì thì chuột phải vào bé để chọn.</p>
+      <span class="nhan">Mới ở bản 0.4</span>
+      <h2 id="xuong-td">Xưởng của bé: nặn bé theo ý bạn</h2>
+      <p>Đổi lông, to nhỏ từng phần, kiểu tai, đuôi, mắt, hoa văn, đồ theo mùa. Bấm thử ngay đây, bé đổi liền.</p>
     </div>
-    <div class="phu-kien so-le">
-      <figure class="the"><img src="anh/cun-santa.webp" alt="Cún đội mũ Noel" loading="lazy" width="320" height="320"><b>Mũ Noel</b></figure>
-      <figure class="the"><img src="anh/tamthe-santa.webp" alt="Mèo tam thể đội mũ Noel" loading="lazy" width="320" height="320"><b>Mũ Noel</b></figure>
-      <figure class="the"><img src="anh/xiem-scarf.webp" alt="Mèo Xiêm quàng khăn đỏ" loading="lazy" width="320" height="320"><b>Khăn quàng</b></figure>
-      <figure class="the"><img src="anh/cun-glasses.webp" alt="Cún đeo kính tròn" loading="lazy" width="320" height="320"><b>Kính tròn</b></figure>
-      <figure class="the"><img src="anh/meoxam-glasses.webp" alt="Mèo xám đeo kính tròn" loading="lazy" width="320" height="320"><b>Kính tròn</b></figure>
-      <figure class="the"><img src="anh/cun-bow.webp" alt="Cún cài nơ hồng" loading="lazy" width="320" height="320"><b>Nơ hồng</b></figure>
+    <div class="xuong hien-dan">
+      <div class="x-xem">
+        <div class="x-khung"><iframe id="demo-xuong" src="demo/?nhung=1&amp;xuong=1" loading="lazy" title="Bé xem thử trong Xưởng của bé"></iframe></div>
+        <div class="x-ma">
+          <span class="x-nhan">Mã bé</span>
+          <code id="x-ma">…</code>
+          <button class="nut nut-phu nut-nho" type="button" id="x-chep">Chép link bé này</button>
+        </div>
+        <p class="x-bao" id="x-bao" aria-live="polite"></p>
+      </div>
+      <div class="x-chinh">
+        <div class="x-hang x-dau">
+          <div class="x-chips" id="x-pet" role="group" aria-label="Chọn bé"></div>
+          <button class="nut nut-chinh nut-nho" type="button" id="x-lac">🎲 Lắc ngẫu nhiên</button>
+        </div>
+        <div class="x-hang"><h3 id="x-long-td">Bộ lông</h3><div class="x-chips" id="x-long" role="group" aria-labelledby="x-long-td"></div></div>
+        <div class="x-hang"><h3 id="x-hoa-td">Hoa văn</h3><div class="x-chips" id="x-hoa" role="group" aria-labelledby="x-hoa-td"></div></div>
+        <div class="x-hang"><h3>To nhỏ từng phần</h3><div class="x-tron" id="x-dang"></div></div>
+        <div class="x-hang x-ba">
+          <div><h3 id="x-tai-td">Tai</h3><div class="x-chips" id="x-tai" role="group" aria-labelledby="x-tai-td"></div></div>
+          <div><h3 id="x-duoi-td">Đuôi</h3><div class="x-chips" id="x-duoi" role="group" aria-labelledby="x-duoi-td"></div></div>
+          <div><h3 id="x-mat-td">Mắt</h3><div class="x-chips" id="x-mat" role="group" aria-labelledby="x-mat-td"></div></div>
+        </div>
+        <div class="x-hang"><h3 id="x-acc-td">Đồ đeo, đồ theo mùa</h3><div class="x-chips" id="x-acc" role="group" aria-labelledby="x-acc-td"></div>
+          <p class="x-ghi">Để "Theo mùa" thì Tết bé mặc áo dài, Trung thu treo đèn ông sao, tháng 12 đội mũ Noel, đầu năm quàng khăn.</p></div>
+        <ul class="x-them" aria-label="Trong app còn có">
+          <li>Đặt tên bé, bé gọi tên bạn khi nhắc</li><li>Hiếu động, lười hay bám người</li><li>Giờ đi ngủ</li><li>Cốc nước vơi dần</li><li>Đệm ngồi</li><li>Bàn phím 60%, đủ phím số, đèn RGB</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -567,7 +620,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
     <div class="viec so-le">
       <div class="o-viec"><h3>Phản ứng theo phím</h3><p><kbd>Enter</kbd> đập mạnh, <kbd>Ctrl</kbd>+<kbd>S</kbd> khoe đã lưu, xóa nhiều thì che mặt, <kbd>Caps Lock</kbd> thì hét.</p></div>
       <div class="o-viec"><h3>Tự chơi lúc rảnh</h3><p>Ngồi yên lâu thì mèo vồ bướm, cún chơi bóng, chơi chán thì ngủ. Chỉnh được giờ ngủ.</p></div>
-      <div class="o-viec"><h3>Nhắc bạn nghỉ</h3><p>Mỗi 20 phút nhắc nghỉ mắt, uống nước, vươn vai.</p></div>
+      <div class="o-viec"><h3>Nhắc bạn nghỉ</h3><p>Mỗi 20 phút nhắc nghỉ mắt, uống nước, vươn vai, gọi đúng tên bạn. Quá giờ đi ngủ thì bé ngáp và nhắc tắt máy.</p></div>
       <div class="o-viec"><h3>Biết ý tứ</h3><p>Tự ẩn khi bạn xem phim hoặc chơi game toàn màn hình, hiện lại khi bạn quay về làm việc.</p></div>
       <div class="o-viec"><h3>Riêng tư một phím</h3><p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> để bé thôi nhìn phím. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> để chuột bấm xuyên qua bé.</p></div>
       <div class="o-viec"><h3>Lên sóng được</h3><p>Bật nền xanh để đưa bé vào OBS khi livestream. Kéo bé đi đâu cũng được, đổi cỡ, đổi độ mờ.</p></div>
@@ -597,7 +650,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
     <ol class="buoc so-le">
       <li><b>Tải bộ cài</b><p>Bấm nút "Tải cho Windows" ở trên. File chỉ khoảng 1,6 MB.</p></li>
       <li><b>Bấm đúp để cài</b><p>Windows báo "Windows protected your PC" thì bấm <strong>More info</strong> rồi <strong>Run anyway</strong>. App chưa mua chữ ký số nên Windows chưa quen mặt.</p></li>
-      <li><b>Chọn bé</b><p>Lần đầu mở, chọn mèo hay cún. Kéo bé tới chỗ bạn thích, chuột phải vào bé để đổi bé, đổi màu, đổi cỡ.</p></li>
+      <li><b>Chọn bé</b><p>Lần đầu mở, chọn mèo hay cún. Kéo bé tới chỗ bạn thích, chuột phải vào bé để đổi bé, đổi cỡ, mở Xưởng của bé.</p></li>
     </ol>
   </div>
 </section>
@@ -621,7 +674,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
       <p>Phím bấm và vị trí chuột chỉ dùng để cử động bé, không lưu lại, không gửi đi đâu. Có bản mới thì bé hỏi trước, bạn đồng ý mới cập nhật.</p>
       <a class="nut nut-chinh nut-lon" href="PetOGoc-Setup.exe" download data-tai>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Tải cho Windows</a>
-      <p class="thong-tin"><span data-phien-ban>Bản <b>0.3.0</b></span> · khoảng 1,6 MB · Windows 10 và 11, 64-bit</p>
+      <p class="thong-tin"><span data-phien-ban>Bản <b>0.4.0</b></span> · khoảng 1,6 MB · Windows 10 và 11, 64-bit</p>
     </div>
   </div>
 </section>
@@ -948,10 +1001,62 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
   const linkMuc = [...document.querySelectorAll('.muc a')];
   const danhDauMuc = id => linkMuc.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + id)));
   const mucIO = new IntersectionObserver(ds => ds.forEach(x => { if (x.isIntersecting) danhDauMuc(x.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
-  ['hai-be', 'biet-gi', 'cai-dat', 'chia-se'].forEach(id => mucIO.observe($(id)));
-  const cacMucKhac = [document.querySelector('.mo-dau'), ...document.querySelectorAll('section.lien, section.ket')];
+  ['hai-be', 'xuong', 'biet-gi', 'cai-dat', 'chia-se'].forEach(id => mucIO.observe($(id)));
+  const cacMucKhac = [document.querySelector('.mo-dau'), ...document.querySelectorAll('section.ket')];
   const khacIO = new IntersectionObserver(ds => ds.forEach(x => { if (x.isIntersecting) danhDauMuc(''); }), { rootMargin: '-45% 0px -50% 0px' });
   cacMucKhac.forEach(s => khacIO.observe(s));
+
+  // ===== Xưởng của bé thu nhỏ: bấm là gửi hồ sơ bé vào khung xem thử =====
+  addEventListener('DOMContentLoaded', () => {
+    if (!window.meoEncode) return;
+    const xk = $('demo-xuong');
+    const X = { pet: 'cat', colors: Object.assign({}, MEO_DEFAULT), be: Object.assign({}, MEO_BE_DEFAULT), acc: 'none' };
+    // mở từ link bạn bè gửi: xưởng cũng bắt đầu từ bé đó
+    const daGui = meoDecode(new URLSearchParams(location.search).get('be') || '');
+    if (daGui) { X.pet = daGui.pet; Object.assign(X.colors, daGui.colors); Object.assign(X.be, daGui.be); X.acc = daGui.acc; }
+    const gui = () => { try { xk.contentWindow.postMessage({ loai: 'be', ...X }, location.origin); } catch (e) {} $('x-ma').textContent = meoEncode(X.pet, X.colors, X.be, X.acc); };
+    xk.addEventListener('load', gui);
+    const chips = (id, list, get, set) => {
+      const box = $(id); box.textContent = '';
+      for (const [v, lab, dots] of list) {
+        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(get() === v));
+        (dots || []).forEach(c => { const i = document.createElement('i'); i.style.background = c; b.appendChild(i); });
+        b.append(lab);
+        b.addEventListener('click', () => { set(v); [...box.children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); gui(); });
+        box.appendChild(b);
+      }
+    };
+    const MAU = { cat: ['base', 'p1', 'p2', 'tail', 'eye', 'eye2', 'ear', 'line'], dog: ['dbase', 'dshade', 'dfur', 'dnose', 'dmark', 'deye', 'deye2', 'dear'] };
+    const boLong = () => (X.pet === 'dog' ? MEO_DOG_PRESETS : MEO_CAT_PRESETS);
+    const longHienTai = () => { const p = boLong().find(q => MAU[X.pet].every(k => !q[k] || q[k] === X.colors[k])); return p ? p.name : ''; };
+    const ve = () => {
+      chips('x-pet', [['cat', 'Mèo'], ['dog', 'Cún']], () => X.pet, v => { X.pet = v; ve(); });
+      chips('x-long', boLong().map(p => [p.name, p.name, X.pet === 'dog' ? [p.dbase, p.dmark] : [p.base, p.p1]]), longHienTai, v => {
+        const p = boLong().find(q => q.name === v); for (const k of MAU[X.pet]) X.colors[k] = p[k] || ''; if (X.pet === 'dog') { X.be.hoa = p.hoa || ''; ve(); } });
+      chips('x-hoa', [['', 'Không'], ['dom', 'Đốm'], ['soc', 'Sọc mướp'], ['mat', 'Mặt nạ'], ['tat', 'Đi tất'], ['yem', 'Yếm trắng']], () => X.be.hoa, v => { X.be.hoa = v; });
+      chips('x-tai', [['', 'Dựng'], ['cup', 'Cụp'], ['gap', 'Gập']], () => X.be.kTai, v => { X.be.kTai = v; });
+      chips('x-duoi', [['', 'Tự nhiên'], ['thang', 'Thẳng'], ['cut', 'Cụt'], ['cuon', 'Cuộn bông']], () => X.be.kDuoi, v => { X.be.kDuoi = v; });
+      chips('x-mat', [['', 'Tròn'], ['dau', 'Hạt đậu'], ['lap', 'Lấp lánh']], () => X.be.kMat, v => { X.be.kMat = v; });
+      chips('x-acc', [['none', 'Không đeo'], ['aodai', 'Áo dài Tết'], ['denlong', 'Đèn ông sao'], ['santa', 'Mũ Noel'], ['scarf', 'Khăn quàng'], ['glasses', 'Kính tròn'], ['bow', 'Nơ hồng']], () => X.acc, v => { X.acc = v; });
+      const tron = $('x-dang'); tron.textContent = '';
+      for (const [k, ten] of [['dau', 'Đầu'], ['tai', 'Tai'], ['mat', 'Mắt'], ['than', 'Thân'], ['duoi', 'Đuôi']]) {
+        const [, lo, hi, st] = MEO_DANG.find(d => d[0] === k);
+        const l = document.createElement('label'); l.htmlFor = 'x-' + k + '-r'; l.textContent = ten;
+        const i = document.createElement('input'); i.type = 'range'; i.id = 'x-' + k + '-r'; i.min = lo; i.max = hi; i.step = st; i.value = X.be[k];
+        const o = document.createElement('output'); o.htmlFor = i.id; o.textContent = X.be[k] + '%';
+        i.addEventListener('input', () => { X.be[k] = +i.value; o.textContent = i.value + '%'; gui(); });
+        tron.append(l, i, o);
+      }
+      gui();
+    };
+    $('x-lac').addEventListener('click', () => { const r = meoRandom(X.pet); Object.assign(X.colors, r.colors); Object.assign(X.be, r.be); X.acc = r.acc; ve(); $('x-bao').textContent = 'Lắc ra bé mới. Chưa ưng thì lắc tiếp.'; });
+    $('x-chep').addEventListener('click', async () => {
+      const link = location.origin + location.pathname + '?be=' + meoEncode(X.pet, X.colors, X.be, X.acc);
+      try { await navigator.clipboard.writeText(link); $('x-bao').textContent = 'Đã chép link. Gửi cho bạn bè, họ mở là thấy bé này. Cài app rồi dán link vào Xưởng của bé là nuôi được.'; }
+      catch (e) { $('x-bao').textContent = 'Không chép được, link là ' + link; }
+    });
+    ve();
+  });
 
   // Lấy số phiên bản thật từ file cập nhật
   fetch('latest-cf.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
