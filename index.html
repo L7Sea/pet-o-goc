@@ -268,12 +268,18 @@ kbd{display:inline-block;min-width:28px;padding:0 8px;border:2px solid var(--vie
 .o-link{display:flex;flex-direction:column;gap:8px}
 .o-link label{font-weight:700;font-size:var(--c1)}
 .o-link .hang{display:flex;gap:8px}
+.o-file{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:var(--net) dashed var(--vien)}
+.o-file .ten-o{font-weight:700;font-size:var(--c1)}
+.o-file .hang-file{display:flex;flex-wrap:wrap;gap:8px}
+.o-file .hang-file [data-kenh="zip-may"]{order:-1}
+.o-file .ghi{font-size:var(--c1);color:var(--chu-phu);max-width:52ch}
 .o-link input{flex:1;min-width:0;min-height:48px;padding:0 16px;border:var(--net) solid var(--vien);border-radius:var(--tron);background:var(--the);color:var(--chu);font:600 var(--c2)/1 var(--than)}
 .o-link .nut{min-width:120px}
 .kenh{display:flex;flex-wrap:wrap;gap:8px}
 .kenh [data-kenh="may"]{order:-1}
 .bao{font-size:var(--c1);color:var(--chu-phu);min-height:1.6em}
 
+[hidden]{display:none!important}
 /* hộp chia sẻ */
 dialog{max-width:min(520px,calc(100% - 32px));width:100%;padding:0;border:var(--net) solid var(--vien);border-radius:var(--r3);background:var(--nen);color:var(--chu);box-shadow:0 10px 0 var(--vien)}
 dialog::backdrop{background:var(--mo-nen)}
@@ -659,6 +665,15 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
     <button class="nut nut-phu nut-nho" type="button" data-kenh="x">X</button>
     <button class="nut nut-phu nut-nho" type="button" data-kenh="email">Email</button>
   </div>
+  <div class="o-file">
+    <span class="ten-o">Hoặc gửi thẳng file cài</span>
+    <div class="hang-file">
+      <button class="nut nut-phu nut-nho" type="button" data-kenh="zip-may" hidden>Gửi file zip…</button>
+      <a class="nut nut-phu nut-nho" href="PetOGoc.zip" download data-kenh="zip-tai">Tải file zip<span data-co-zip></span></a>
+      <button class="nut nut-phu nut-nho" type="button" data-kenh="zip-chep">Chép link file zip</button>
+    </div>
+    <p class="ghi">Trong zip có bộ cài và bản chạy ngay. Tải về rồi kéo thả vào Zalo, Messenger, Telegram. Gmail và vài nơi chặn file cài trong zip, khi đó gửi link trang.</p>
+  </div>
   <p class="bao" aria-live="polite"></p>
 </template>
 
@@ -812,10 +827,11 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
   const LINK = 'https://pet-o-goc.pages.dev/';
   const LOI = 'Pet ở góc: bé mèo hoặc cún ngồi góc màn hình, gõ phím cùng bạn. Miễn phí cho Windows.';
   const e1 = encodeURIComponent(LINK), e2 = encodeURIComponent(LOI);
-  const chep = async () => {
-    try { await navigator.clipboard.writeText(LINK); return true; }
+  const LINK_ZIP = LINK + 'PetOGoc.zip';
+  const chep = async (chu = LINK) => {
+    try { await navigator.clipboard.writeText(chu); return true; }
     catch (e) {
-      const t = document.createElement('textarea'); t.value = LINK; document.body.appendChild(t); t.select();
+      const t = document.createElement('textarea'); t.value = chu; document.body.appendChild(t); t.select();
       let ok = false; try { ok = document.execCommand('copy'); } catch (x) {} t.remove(); return ok;
     }
   };
@@ -826,6 +842,16 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
     x: () => mo('https://twitter.com/intent/tweet?url=' + e1 + '&text=' + e2),
     email: () => { location.href = 'mailto:?subject=' + encodeURIComponent('Bé ngồi góc màn hình gõ phím cùng bạn') + '&body=' + e2 + '%0A' + e1; },
   };
+  // gửi file qua bảng chia sẻ của máy (Windows, Android): chỉ hiện nút khi trình duyệt nhận chia sẻ file zip
+  const guiFileDuoc = (() => { try { return !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'PetOGoc.zip', { type: 'application/zip' })] }); } catch (e) { return false; } })();
+  let zipSan = null;
+  const layZip = () => zipSan || (zipSan = fetch('PetOGoc.zip').then(r => { if (!r.ok) throw 0; return r.blob(); })
+    .then(b => new File([b], 'PetOGoc.zip', { type: 'application/zip' })).catch(e => { zipSan = null; throw e; }));
+  // ghi cỡ file lên nút tải
+  fetch('PetOGoc.zip', { method: 'HEAD' }).then(r => {
+    const n = +r.headers.get('content-length');
+    if (r.ok && n) document.querySelectorAll('[data-co-zip]').forEach(e => { e.textContent = ' (' + (n / 1048576).toFixed(1).replace('.', ',') + ' MB)'; });
+  }).catch(() => {});
   let soHop = 0;
   const ganChiaSe = hop => {
     hop.appendChild($('mau-chia-se').content.cloneNode(true));
@@ -835,6 +861,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
     const noi = t => { bao.textContent = t; };
     const nutMay = hop.querySelector('[data-kenh="may"]');
     if (navigator.share) { nutMay.hidden = false; if (cham) nutMay.classList.replace('nut-phu', 'nut-chinh'); }
+    if (guiFileDuoc) hop.querySelector('[data-kenh="zip-may"]').hidden = false;
     let henChep = 0;
     hop.addEventListener('click', async e => {
       const b = e.target.closest('[data-kenh]'); if (!b) return;
@@ -844,6 +871,24 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
         noi(ok ? 'Đã chép link. Dán vào bất kỳ khung chat nào.' : 'Không chép được, bạn chọn link ở ô trên rồi chép tay nhé.');
         if (ok) { nutChep.textContent = 'Đã chép ✓'; clearTimeout(henChep); henChep = setTimeout(() => { nutChep.textContent = 'Chép link'; }, 2000); }
         return;
+      }
+      if (k === 'zip-tai') { noi('Đang tải PetOGoc.zip. Xong thì kéo thả file vào khung chat để gửi.'); return; }
+      if (k === 'zip-chep') {
+        const ok = await chep(LINK_ZIP);
+        noi(ok ? 'Đã chép link file zip. Người nhận bấm vào là tải về ngay.' : 'Không chép được, link file là ' + LINK_ZIP);
+        return;
+      }
+      if (k === 'zip-may') {
+        b.disabled = true; noi('Đang lấy file zip…');
+        try {
+          const file = await layZip();
+          await navigator.share({ files: [file], title: 'Pet ở góc', text: LOI + ' ' + LINK });
+          noi('');
+        } catch (x) {
+          if (x && x.name === 'AbortError') noi('');
+          else noi('Máy này không gửi file trực tiếp được. Bấm "Tải file zip" rồi kéo thả vào khung chat.');
+        }
+        b.disabled = false; return;
       }
       if (k === 'may') { try { await navigator.share({ title: 'Pet ở góc', text: LOI, url: LINK }); } catch (x) {} return; }
       if (k === 'zalo' || k === 'messenger') {
