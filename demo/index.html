@@ -1248,7 +1248,8 @@ function frame(t){
   spring(hRot,tRot,.09,.74,dt);spring(hDx,tDx,.09,.74,dt);spring(hDy,tDy,.08,.76,dt);
   tilt+=((asleep?0:clamp((lk.x-HEAD0.x)/22,-10,10))-tilt)*ease(quick?.28:.1,dt);
   hx+=((asleep?0:clamp((lk.x-HEAD0.x)/34,-7,7))-hx)*ease(quick?.28:.1,dt);
-  nodV=nodV*Math.pow(.62,dt)-nod*.3*dt;nod+=nodV*dt;
+  // chia nhỏ bước: khung hình dài (máy giật) không làm lò xo gật đầu bung, đầu bay mất
+  for(let i=0,n=Math.ceil(dt);i<n;i++){const h=dt/n;nodV=nodV*Math.pow(.62,h)-nod*.3*h;nod+=nodV*h;}
   const rot=-6+tilt+bow*3-lift*9+hRot.x;
   headT.setAttribute('transform',`translate(${(245+hx+hDx.x).toFixed(2)} ${(148+nod+bow*9-lift*7+hDy.x).toFixed(2)}) rotate(${rot.toFixed(2)})`);
   // tai: lắc theo quán tính của đầu, thỉnh thoảng giật một bên

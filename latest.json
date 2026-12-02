@@ -1,11 +1,11 @@
 {
-  "version": "0.3.1",
-  "notes": "Bé tự ngồi đúng góc ngay trên thanh taskbar, không còn bị khuất. Bé lạc ra ngoài màn hình (rút màn hình phụ, đổi độ phân giải) thì tự quay về góc.\nMở app lần hai không còn ra hai bé. Thêm \"Ẩn bé tạm thời\", \"Đưa bé về góc\", \"Hướng dẫn nhanh\" trong menu.\nMenu có dấu tích ở cỡ và độ mờ đang dùng. Bé báo khi bật riêng tư, khi khóa, khi đang tải bản mới; bong bóng chữ không còn bị cắt ở mép.\nChế độ riêng tư được nhớ cho lần mở sau. Cửa sổ màu sắc hiện đúng phần dùng được cho mèo hoặc cún.",
-  "pub_date": "2026-12-02T00:33:28Z",
+  "version": "0.3.2",
+  "notes": "Bé không còn bị lệch hay bay mất đầu khi máy chạy nặng, giật khung hình.",
+  "pub_date": "2026-12-02T01:28:43Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNGhwR0lGc0c3K3pJcFAzcEhIa0xzN2I1QnI0NWpya1E3Uk9pbEJUbjZJeDRnREE2cVJMdnBIQ2EyRmN5bXFBNzRxOS9vZkkvU282cXpwUEN5VjMwYngxaUk1SFpYbmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTcxNjA3CWZpbGU6TWVvIEdvIFBoaW1fMC4zLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMy4xCnltRTVGTzNaL0NSTGhIc3JpWDZLOTRCMG1aMkRKY3ltMW5YQnhPWFlVU0dsU1VUWjlZN01Dd1NvMTZ1dmlhZGVwcWRXR1ZVajEzWnpNQWNqeGhsY0RRPT0K",
-      "url": "https://raw.githubusercontent.com/L7Sea/pet-o-goc/main/PetOGoc-Setup-0.3.1.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNGhwR0lGc0c3KzVIUysycGRRRE5hVTRUSGdOeWJ2RnFucy9oekRCRVhPU21sWDIydCt3T0VMNHBNUXRtUkpLVEFKZlhXbXVROHhsb2JjQlp2cEUweUJrdm51RytkdlFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTc0OTIyCWZpbGU6TWVvIEdvIFBoaW1fMC4zLjJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMy4yCmZTZ2NtUGQxTVJCcU5oU3lXYlNFdEVTc0pydmgrSlVwYjA3dnY0UzVIbjBQcW9RaWdna1FLT05NRDFIQUx1d0M0VzVHRzU2dDN6VlZkMzFCeUVLNkR3PT0K",
+      "url": "https://raw.githubusercontent.com/L7Sea/pet-o-goc/main/PetOGoc-Setup-0.3.2.exe"
     }
   }
 }
