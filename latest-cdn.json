@@ -1,11 +1,11 @@
 {
-  "version": "0.4.0",
-  "notes": "Xưởng của bé: đổi lông cún (Shiba, Husky, Corgi, Poodle, cún mực), to nhỏ đầu tai mắt thân đuôi, kiểu tai đuôi mắt, hoa văn, đặt tên bé, tính cách, giờ đi ngủ, cốc nước, đệm, bàn phím RGB, gửi mã bé cho bạn bè.",
-  "pub_date": "2026-12-02T05:05:37Z",
+  "version": "0.4.1",
+  "notes": "Bản 0.4.1: viết lại toàn bộ bằng Rust, nhẹ hơn nhiều (khoảng 5 MB, không cần WebView2), ít tốn pin hơn.\r\nMới: búng mũi, gãi cằm, cho bé ăn; gõ vào ô mật khẩu là bé tự nhắm mắt; kéo bé xuống mép dưới để bé trốn, chỉ thò đầu; đuôi bấm Esc, Tab; nguồn OBS nền trong suốt; tạm dừng hẳn bằng Ctrl+Alt+H; cỡ bé từ 25% tới 150%.\r\nBé, màu lông, Xưởng của bé, phụ kiện và hơn 80 trò bí mật giữ nguyên. Cài đặt cũ được chép sang tự động.",
+  "pub_date": "2026-12-03T23:30:46Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNGhwR0lGc0c3KzVqZ1dPY1I4WU9GUU5EaERCdFpiQkMxU3JZT096dzhlTThzRzF3T0FYZ2k1RHVhbXcyY1FFVWZpRUY5OG9JaitkdTJpMmpaVU9VVnFqbDdrMWgrK1FRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTg3OTM2CWZpbGU6TWVvIEdvIFBoaW1fMC40LjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuNC4wCjhybmlCRDViQWZWZ0VmK29qZDhLQWNZeXhsVW9HWDJXVVhpVERjN1AxbzlySzgyVDVrbHZva25hMmc5OUlaeU9xRTN3enR0akxKRks1dU9VWjRLOUR3PT0K",
-      "url": "https://pet-o-goc.pages.dev/PetOGoc-Setup-0.4.0.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNGhwR0lGc0c3KzVpRHBXcFhadDVXQWI1V016ZWd3bkxRdVVpWElpcmQzS0N1MjZBYXVzTXk0SThKQkx5MFZodkxkUzBBaFpLRThJODhkQ0ZVbDhzdUNjdmJTbHd1endrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzQwNjQ2CWZpbGU6UGV0T0dvYy1TZXR1cC0wLjQuMS5leGUKdXJEMnlOWFFWWG1xNUdsd0tQdWFkQjV1cWxMQjZVcUNIUytROERyMTZSL2VkMkdZRVJ3anZuWnhoOFhxeFVJdXJEVHMyK2ZHRm1qUFBveURwRHpOREE9PQo=",
+      "url": "https://pet-o-goc.pages.dev/PetOGoc-Setup-0.4.1.exe"
     }
   }
 }
