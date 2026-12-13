@@ -132,6 +132,10 @@ section[id]{scroll-margin-top:calc(var(--cao-dau) + 16px)}
 .chi-windows{display:none;padding:12px 16px;border:var(--net) solid var(--vien);border-radius:var(--r2);background:var(--the);color:var(--chu);font-size:var(--c1)}
 .chi-windows p{margin-bottom:8px}
 @media (hover:none) and (pointer:coarse){.chi-windows{display:block}}
+.chi-mac{display:none;padding:12px 16px;border:var(--net) solid var(--vien);border-radius:var(--r2);background:var(--the);color:var(--chu);font-size:var(--c1)}
+.chi-mac p{margin-bottom:8px}
+.la-mac .chi-mac{display:block}
+.la-mac .chi-windows{display:none}
 
 /* màn hình máy tính giả, bé thật ngồi ở góc */
 .san{display:flex;flex-direction:column;gap:16px;perspective:1400px}
@@ -421,6 +425,10 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
       <div class="chi-windows">
         <p><b>Đang xem trên điện thoại?</b> App chạy trên máy tính Windows. Gửi link sang máy tính để tải.</p>
         <button class="nut nut-chinh nut-nho" type="button" data-mo-chia-se>Gửi link sang máy tính</button>
+      </div>
+      <div class="chi-mac" role="note">
+        <p><b>Đang dùng Mac?</b> Bản cho Mac đang làm, chưa tải được. Hiện app chạy trên Windows 10 và 11, file tải về sẽ không mở được trên Mac.</p>
+        <button class="nut nut-chinh nut-nho" type="button" data-mo-chia-se>Gửi link sang máy Windows</button>
       </div>
     </div>
 
@@ -942,6 +950,9 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
     });
     ve();
   });
+
+  // Máy Mac (không tính iPad, iPad đã có khung điện thoại): báo chưa có bản Mac
+  if (/Mac/i.test(navigator.platform || '') && !(navigator.maxTouchPoints > 1)) document.documentElement.classList.add('la-mac');
 
   // Lấy số phiên bản thật từ file cập nhật
   fetch('latest-cf.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
