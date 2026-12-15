@@ -8,7 +8,10 @@ window.MEO_CAT_PRESETS = [
   { name: 'Mèo xám', base: '#B2B6BC', p1: '#8A8F96', p2: '#6E737A', tail: '#6E737A', eye: '#E3B341', ear: '#E7B3B8', line: '#2E3136' },
   { name: 'Bò sữa', base: '#FAFAF7', p1: '#1C1A19', p2: '#1C1A19', tail: '#1C1A19', eye: '#9BC25A', ear: '#F3B7B4', line: '#2B2523' },
   { name: 'Trắng tinh', base: '#FBFBF8', p1: '#F1E9DC', p2: '#EDE3D3', tail: '#EDE3D3', eye: '#7FB7E6', ear: '#F3B7B4', line: '#2B2523' },
-  { name: 'Kem bơ', base: '#F6E3B8', p1: '#E9C98A', p2: '#D8B06A', tail: '#D8B06A', eye: '#C77D3A', ear: '#F0B5A8', line: '#4A3520' }
+  { name: 'Kem bơ', base: '#F6E3B8', p1: '#E9C98A', p2: '#D8B06A', tail: '#D8B06A', eye: '#C77D3A', ear: '#F0B5A8', line: '#4A3520' },
+  { name: 'Anh lông ngắn', base: '#8F9BA8', p1: '#7E8A97', p2: '#6C7783', tail: '#7E8A97', eye: '#E59A33', ear: '#D9A6AA', line: '#2E3136' },
+  { name: 'Mướp bạc', base: '#D3D6DA', p1: '#4C5157', p2: '#3A3E43', tail: '#4C5157', eye: '#8DB255', ear: '#E7B3B8', line: '#2E3136', hoa: 'soc' },
+  { name: 'Vàng đốm nâu', base: '#E6B66A', p1: '#6B4426', p2: '#4E301A', tail: '#6B4426', eye: '#9CBF4E', ear: '#F0B5A8', line: '#3A2616', hoa: 'dom' }
 ];
 // cún: dbase lông nền, dshade bụng và mõm, dfur nét lông, dnose mũi, dmark màu hoa văn, deye mắt, dear trong tai
 window.MEO_DOG_PRESETS = [
@@ -17,7 +20,10 @@ window.MEO_DOG_PRESETS = [
   { name: 'Husky xám', dbase: '#F6F6F4', dshade: '#DCE2E7', dfur: '#9AA3AC', dnose: '#2B2523', dmark: '#6E7781', deye: '#5FA3DA', dear: '#E7B3B8', hoa: 'mat' },
   { name: 'Corgi vàng', dbase: '#EBA552', dshade: '#FFF3E2', dfur: '#C7843A', dnose: '#2B2523', dmark: '#FFF7EC', deye: '#221E1D', dear: '#F5C2A0', hoa: 'tat' },
   { name: 'Poodle nâu', dbase: '#A06E4C', dshade: '#C69C7C', dfur: '#7A4F33', dnose: '#2B2523', dmark: '#7A4F33', deye: '#221E1D', dear: '#C99282', hoa: '' },
-  { name: 'Cún mực đen', dbase: '#302B2A', dshade: '#4C4543', dfur: '#1A1716', dnose: '#121010', dmark: '#F2EBE2', deye: '#5A3A26', dear: '#7A5A5A', hoa: 'yem' }
+  { name: 'Cún mực đen', dbase: '#302B2A', dshade: '#4C4543', dfur: '#1A1716', dnose: '#121010', dmark: '#F2EBE2', deye: '#5A3A26', dear: '#7A5A5A', hoa: 'yem' },
+  { name: 'Golden', dbase: '#E2B06A', dshade: '#F7E4C2', dfur: '#B9853F', dnose: '#2B2523', dmark: '#F7E4C2', deye: '#3A2618', dear: '#E9B99A', hoa: '' },
+  { name: 'Chó cỏ vàng', dbase: '#D9A55C', dshade: '#F3DDB4', dfur: '#A8742F', dnose: '#2B2523', dmark: '#F6E6C8', deye: '#2E2018', dear: '#E8B69A', hoa: 'yem' },
+  { name: 'Chó đốm', dbase: '#FBFAF7', dshade: '#E8E6E1', dfur: '#C7C3BB', dnose: '#1C1A19', dmark: '#1C1A19', deye: '#3A2618', dear: '#E9C2C0', hoa: 'dom' }
 ];
 
 window.MEO_KB_PRESETS = [

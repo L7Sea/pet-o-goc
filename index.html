@@ -18,6 +18,8 @@
 <link rel="icon" href="anh/icon.png">
 <link rel="apple-touch-icon" href="anh/icon-180.png">
 <script>document.documentElement.classList.add('js');</script>
+<script src="chu-en.js"></script>
+<script src="chu-trang.js"></script>
 <script src="demo/colors.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +137,8 @@ section[id]{scroll-margin-top:calc(var(--cao-dau) + 16px)}
 .chi-mac{display:none;padding:12px 16px;border:var(--net) solid var(--vien);border-radius:var(--r2);background:var(--the);color:var(--chu);font-size:var(--c1)}
 .chi-mac p{margin-bottom:8px}
 .la-mac .chi-mac{display:block}
+.la-mac .chi-mac[hidden]{display:none}
+.chi-mac p+.nut,.chi-mac .nut+p{margin-top:8px}
 .la-mac .chi-windows{display:none}
 
 /* màn hình máy tính giả, bé thật ngồi ở góc */
@@ -387,6 +391,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
   .man iframe{opacity:1}
 }
 </style>
+<style>html[lang=en] [data-ngon-ngu=en],html[lang=vi] [data-ngon-ngu=vi]{display:none}</style>
 </head>
 <body>
 <a class="bo-qua" href="#noi-dung">Bỏ qua, tới nội dung</a>
@@ -426,9 +431,14 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
         <p><b>Đang xem trên điện thoại?</b> App chạy trên máy tính Windows. Gửi link sang máy tính để tải.</p>
         <button class="nut nut-chinh nut-nho" type="button" data-mo-chia-se>Gửi link sang máy tính</button>
       </div>
-      <div class="chi-mac" role="note">
+      <div class="chi-mac" role="note" data-mac-chua>
         <p><b>Đang dùng Mac?</b> Bản cho Mac đang làm, chưa tải được. Hiện app chạy trên Windows 10 và 11, file tải về sẽ không mở được trên Mac.</p>
         <button class="nut nut-chinh nut-nho" type="button" data-mo-chia-se>Gửi link sang máy Windows</button>
+      </div>
+      <div class="chi-mac" data-mac-co hidden>
+        <p><b>Bản cho Mac</b> (thử nghiệm) · macOS 11 trở lên, chip Apple và Intel.</p>
+        <a class="nut nut-chinh nut-nho" href="PetOGoc-Mac.zip" data-mac-tai download>Tải cho Mac</a>
+        <p>Giải nén, kéo PetOGoc vào thư mục Ứng dụng. Lần đầu mở: chuột phải vào app &gt; Mở &gt; Mở (app chưa mua chữ ký của Apple). Rồi cho bé quyền <b>Theo dõi đầu vào</b> để bé gõ theo bạn.</p>
       </div>
     </div>
 
@@ -488,7 +498,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
       <article class="be be-meo" aria-labelledby="be-meo">
         <div class="be-dau">
           <span class="loai">Bé mèo</span>
-          <h3 id="be-meo">Mèo, tám bộ lông</h3>
+          <h3 id="be-meo">Mèo, mười một bộ lông</h3>
           <p>Thân thon, ngồi thẳng lưng, chớp mắt yêu với bạn khi bạn ngồi lâu.</p>
         </div>
         <div class="dang">
@@ -504,8 +514,8 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
       <article class="be be-cun" aria-labelledby="be-cun">
         <div class="be-dau">
           <span class="loai">Bé cún</span>
-          <h3 id="be-cun">Cún, sáu bộ lông</h3>
-          <p>Samoyed, Shiba, Husky, Corgi, Poodle, cún mực. Má phúng phính, cười suốt, nghe gì cũng nghiêng đầu hỏi lại.</p>
+          <h3 id="be-cun">Cún, chín bộ lông</h3>
+          <p>Samoyed, Shiba, Husky, Corgi, Poodle, Golden, chó cỏ, chó đốm, cún mực. Má phúng phính, cười suốt, nghe gì cũng nghiêng đầu hỏi lại.</p>
         </div>
         <div class="dang">
           <img id="anh-cun" src="anh/cun-none.webp" alt="Cún Samoyed trắng ngồi gõ bàn phím" width="320" height="320" loading="lazy">
@@ -553,7 +563,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
 <section id="biet-gi" class="dai" aria-labelledby="biet-gi-td">
   <div class="khung">
     <div class="tieu-muc hien-dan">
-      <span class="nhan">Mới ở bản 0.4.2: chạm vào bé, cho bé ăn, bé trốn mép</span>
+      <span class="nhan">Mới ở bản 0.4.3: 6 bộ lông mới, có tiếng Anh</span>
       <h2 id="biet-gi-td">Bé biết làm gì</h2>
       <p>Không chỉ ngồi đó. Bé đọc nhịp gõ của bạn và phản ứng theo.</p>
     </div>
@@ -621,6 +631,7 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
       <li><a href="#hai-be">Hai bé</a></li>
       <li><a href="#cai-dat">Cách cài</a></li>
       <li><button class="lien-ket" type="button" data-mo-chia-se>Chia sẻ trang này</button></li>
+      <li><a href="?lang=en" hreflang="en" data-ngon-ngu="en">English</a><a href="?lang=vi" hreflang="vi" data-ngon-ngu="vi">Tiếng Việt</a></li>
     </ul>
   </div>
 </footer>
@@ -950,12 +961,19 @@ dialog[open]::backdrop{animation:mo-vao .2s ease-out}
     ve();
   });
 
-  // Máy Mac (không tính iPad, iPad đã có khung điện thoại): báo chưa có bản Mac
+  // Máy Mac (không tính iPad, iPad đã có khung điện thoại): hiện khung riêng cho Mac
   if (/Mac/i.test(navigator.platform || '') && !(navigator.maxTouchPoints > 1)) document.documentElement.classList.add('la-mac');
 
   // Lấy số phiên bản thật từ file cập nhật
   fetch('latest-cf.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
     if (j && j.version) document.querySelectorAll('[data-phien-ban] b').forEach(b => { b.textContent = j.version; });
+    // đã có bản Mac: thay lời báo bằng nút tải
+    const mac = j && j.platforms && j.platforms['darwin-universal'];
+    if (mac && mac.url) {
+      document.querySelector('[data-mac-chua]').hidden = true;
+      const co = document.querySelector('[data-mac-co]'); co.hidden = false;
+      co.querySelector('[data-mac-tai]').href = mac.url;
+    }
   }).catch(() => {});
 
   // Hiện dần khi cuộn tới
