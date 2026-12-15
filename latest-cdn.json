@@ -1,11 +1,15 @@
 {
   "version": "0.4.3",
   "notes": "Bản 0.4.3: thêm 3 bộ lông mèo (Anh lông ngắn, Mướp bạc, Vàng đốm nâu) và 3 bộ lông cún (Golden, Chó cỏ vàng, Chó đốm).\r\nBé nói được tiếng Anh: chuột phải vào bé > Ngôn ngữ · Language. Mặc định theo ngôn ngữ của máy; Xưởng của bé cũng đổi theo.\r\nNew in 0.4.3: 6 new coats, and the app is now available in English (right-click the pet > Ngôn ngữ · Language).",
-  "pub_date": "2026-12-15T13:18:58Z",
+  "pub_date": "2026-12-15T13:43:25Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNGhwR0lGc0c3K3poOXVORUYyTmRPUkZyMkU0d0I4ZUpJeFN4L0c4T200QUE3NjhaRW5CTDRlNVBpeERQN0EvMFBXVGszbXpNQnJnRTN0TlBRRFYxRVR6d0VDVmoySmc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQwNzM4CWZpbGU6UGV0T0dvYy1TZXR1cC0wLjQuMy5leGUKa3FyWE05RGc4VFBRSVQ3cUFZK25nNUVxcktGbmd1LzU1VUVhM05oUERydjRDTFczQmd6bWdJWmgveUZkMitaY3ZnWGRNOVprS0taUGRSa2R6WGduQUE9PQo=",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNGhwR0lGc0c3KytrQ0d2MDF0QXc4RHFQaW9mT1ZKeHJwZUNuZTMrUXU2SU1SV2FvNUJQbnNmcWtpSkZiT3dyM2lDM1dCZ2ZLZWxFNU9BRlUzY0l5Yjc0VVhWUmZOUUE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQyMjA0CWZpbGU6UGV0T0dvYy1TZXR1cC0wLjQuMy5leGUKWG5aUURXdGZkRHNCOGJLVkZxczA0bk9HbGZkY0J3T1dtTk9TZ1lYYjhWdjduUkV3UWdVeGtUT2dQVDVqNENnaVVFQUtyMDlnb1ZKZHBHVDd3NUJUQ1E9PQo=",
       "url": "https://pet-o-goc.pages.dev/PetOGoc-Setup-0.4.3.exe"
+    },
+    "darwin-universal": {
+      "signature": "",
+      "url": "https://pet-o-goc.pages.dev/PetOGoc-Mac-0.4.3.zip"
     }
   }
 }
